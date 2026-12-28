@@ -1,0 +1,3905 @@
+{
+  "study": "S12 / UXAgent and UXCascade — controlled local shopping decisions",
+  "version": 1,
+  "date_utc": "2026-12-28",
+  "language": "English menus; Chinese report",
+  "scope": "HCI research on archived shopping choices. No live participants, original agent benchmark or bot-detection validation. The local model selected a single displayed menu option at a time. Aggregates only.",
+  "source_citations": {
+    "UXAgent": {
+      "paper": "https://arxiv.org/abs/2502.12561",
+      "tree": "https://github.com/neuhai/UXAgent/tree/4d3b1f1c1fef93c5e2ea7d104153ea164ba1acbd",
+      "blobs": {
+        "src/simulated_web_agent/agent/agent.py": "4d5b103ab2010f81ea95509cbc528be1c2ded806",
+        "src/simulated_web_agent/agent/shop_prompts/planning.txt": "f8c4e030a1ac595d3ac43f2d078e2cd9b65f90a0",
+        "src/simulated_web_agent/agent/memory.py": "bd564406f06c964b43a0f1f0b7e043701de7a45f",
+        "src/simulated_web_agent/agent/context.py": "5b0be91264cd348d5034d105dda6b99d0a5c2d61",
+        "src/simulated_web_agent/agent/shop_prompts/action.txt": "9a5dbf35f04b6ab903e05c087a919350d1e74af6",
+        "src/simulated_web_agent/agent/shop_prompts/perceive.txt": "09f7f2dbb5021a60bb2ccaba0e8bcfb525176b24",
+        "src/simulated_web_agent/agent/shop_prompts/feedback.txt": "8919f44e4153ebe7cffa53488d5d76364556f815",
+        "src/simulated_web_agent/agent/shop_prompts/wonder.txt": "d691428b14f2a418ac14227c94be7bf330c4154d",
+        "src/simulated_web_agent/agent/shop_prompts/reflect.txt": "8c0e4155cffef7d0d6a39b59cc529eeeb4f0b925",
+        "src/simulated_web_agent/agent/shop_prompts/memory_importance.txt": "c820e9f22fb62483f4a8744f59df9190b125182b"
+      },
+      "usage": "Original plan and act with a local selection adapter. No cloud services, long-term memory, feedback loop, or interviews."
+    },
+    "UXCascade": {
+      "original": "https://www.steffenholter.com/projects/uxcascade/",
+      "paper": "https://arxiv.org/abs/2601.15777",
+      "unofficial_tree": "https://github.com/ogatakatsuya/UXCascade/tree/ba1b62e2f6f1ad1e6ae3f5c17796a102daf842d1",
+      "blobs": {
+        "backend/app/agents/simulation_agent.py": "29256466b96da0d4279cdaae8e1150c03565de76",
+        "backend/app/agents/ports.py": "62723738545613994aa45e7863161c93262672f6",
+        "backend/app/domain/services/persona_matrix.py": "dd71db20831464a0f5b8392223a115ba0ce9a3f9",
+        "backend/app/domain/value_objects/persona.py": "8778cf12d4e4c61b887d7309d10b4e8113032238",
+        "backend/app/domain/entities/experiment.py": "4f21fbd789972cfd2bf24a28765087dcb0cf3423",
+        "backend/app/domain/entities/snapshot.py": "a7f6dcb5b96eccb29333e9f34cbd59fd11acf0b2",
+        "backend/app/domain/value_objects/action.py": "101516ae9f731c82e50fd0cc6be0e5ecd9b80461",
+        "backend/app/domain/value_objects/enums.py": "5d73314a169a3aa71e6e64ec2e101e98c442b36c",
+        "backend/app/agents/base.py": "1e096f67c051ed07c897ed642757c749661d0d18",
+        "backend/app/agents/preview_agent.py": "142c37d48a5f3b2134abadc5bb5048b46ce738d4",
+        "backend/app/domain/entities/fix.py": "13388e913dc6b6c6b7cb9fda9c15fcc1d9cd7499"
+      },
+      "usage": "Unofficial implementation. Original SimulationAgent on a local BrowserPort. PreviewAgent separately examined with controlled records and a fixed local text-summary reply. The stock browser adapter was read, not run.",
+      "adapter_read_only": "a6c3db1aa47f6e5398e9e11873ed6331bea1a50a"
+    },
+    "WebShop": {
+      "authors": "Yao et al.",
+      "paper": "https://arxiv.org/abs/2207.01206",
+      "source": "https://github.com/princeton-nlp/WebShop/blob/64fa2a5c15c7daa698b9ac93f5bb5437b634c9bd/baseline_models/data/il_trajs_finalized_images.zip",
+      "zip_sha256": "b430abc223aeef08ea09ad33096a8a62e5600a72ea255a1117c69d0b34b74e91",
+      "treatment": "Demonstrations translated to de-identified ordered product menus and detail action categories. Demonstrator identifiers not assumed."
+    },
+    "OPeRA": {
+      "authors": "Wang et al.",
+      "paper": "https://aclanthology.org/2026.acl-long.2033/",
+      "source": "https://huggingface.co/datasets/NEU-HAI/OPeRA",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "purpose": "Research only per dataset card. Filtered test subset. Anonymous area summaries and first retained labels, without raw logs, participant details or narratives in this release.",
+      "sha256_by_role": {
+        "sessions": "5b9f831b7a6fbcd44943907cc8bcfe98b5301bfc5bf14d47f26974df39206207",
+        "actions": "3ee80ccfb8d1b37fb8688090ff287c90e2aaeade55d2f03b073279d6865a6159"
+      }
+    }
+  },
+  "local_setup": {
+    "python": "3.12.9",
+    "gpu": "RTX 3060 Laptop GPU, 6 GiB VRAM",
+    "model_name": "Qwen3-4B-Instruct-2507 Q4_K_M",
+    "source": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF",
+    "model_file": {
+      "event": "model_verified",
+      "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+      "size": 2497281120
+    },
+    "runtime": "https://github.com/ggml-org/llama.cpp/releases/tag/b13743",
+    "runtime_file": [
+      "llama-b13743-bin-win-vulkan-x64.zip",
+      31199890,
+      "sha256:d6c64cfcc83d06215347d721d76b2ed865e4ae248b09117bb2a3a469b7450832"
+    ],
+    "local_only": true,
+    "scrapling": "0.5.4",
+    "rules": "Local closed choices. Input and answer files separate. Exact legal single-token option mass, top score. No individual plans or choices are released. UXAgent public step limit 40 tokens. Timings exclude deliberate pacing waits.",
+    "test_control": "Equal legal menu bias and restricted output grammar. Qwen3 constrained scores are not estimates of individual behavioral probabilities. UXA short next step also served as plan text. UXC replaced the browser interface with the local menu. No original hosted model."
+  },
+  "labels": {
+    "BASE": "Direct local model",
+    "UXA": "UXAgent single-observation short plan and act",
+    "UXC": "Community UXCascade SimulationAgent",
+    "UXA0": "UXAgent action with a fixed instruction and no new plan",
+    "ws": "WebShop first shown result page. Ten ranked product choices followed by next page and revised search.",
+    "dt": "Detail action class conditional on the same opened item",
+    "op": "OPeRA filtered test first retained action",
+    "rot": "First two five-product blocks exchanged. Not an alternative human reference.",
+    "ci": "Point estimate, lower, upper. Paired percentile bootstrap 2000 replicates clustered on task description for WebShop and person for OPeRA. Intervals descriptive without multiplicity adjustment.",
+    "tv": "Half L1 distance of aggregate category probabilities. Lower is closer to the human observations.",
+    "timing": "Per-decision model time net of pacing, including the local runtime. Not a controlled latency benchmark."
+  },
+  "protocol": {
+    "study": "S12 offline usability choice experiment",
+    "version": 1,
+    "timing": "Protocol before any model result. Human descriptive counts and item frequencies already inspected; not an independently preregistered trial.",
+    "time_utc": "2026-12-28 07:05:03 UTC",
+    "frozen": [
+      {
+        "event": "validated",
+        "demo_count": 1571,
+        "unique_goals": 1536,
+        "seen_counts": {
+          "1": 1502,
+          "2": 33,
+          "3": 1
+        },
+        "target_titles_mismatch_after_whitespace": 0,
+        "modified_for_privacy_or_whitespace": 78,
+        "distribution": {
+          "B": 193,
+          "E": 34,
+          "A": 926,
+          "D": 37,
+          "C": 91,
+          "L": 108,
+          "K": 109,
+          "J": 14,
+          "H": 21,
+          "I": 8,
+          "F": 16,
+          "G": 14
+        },
+        "selector": "0.5.4",
+        "cases_sha256": "4f667bd0a9662c462be5f631f49714aea61bb630f7793bedd2c3c05f54bae709",
+        "gold_sha256": "185bf35e04f7a36f37c84337c32d4fcb2565f9a497eb4b8471e9605cc40c19a3",
+        "order_sha256": "0212c07f531fa769befe4adb5267fcfc4cdfd1d532b7e98bd239443e13c5603a",
+        "labels_separate": true,
+        "max_len": 2136
+      },
+      {
+        "event": "details",
+        "n": 1354,
+        "same_product_prefix": 1354,
+        "first_identical_displays": 10,
+        "groups_identical_agreement": {
+          "1": 5,
+          "2": 5
+        },
+        "n_options_gt12": 358,
+        "valid_area": {
+          "features": 126,
+          "choose": 189,
+          "variant": 645,
+          "back": 269,
+          "description": 111,
+          "search": 14
+        },
+        "n_with_variant": 973,
+        "case_hash": "18433a05c4f3a0365c215693f5470a8f52e47d775b4e9d3e08aac36d97df348d",
+        "label_hash": "80713e9a9cb792233ce42e9660a8749ba3896ae433b4f97188487f53a99682ac"
+      },
+      {
+        "event": "OPeRA",
+        "sessions": 90,
+        "users": 15,
+        "observations": 992,
+        "areas": {
+          "navigation": 23,
+          "search": 41,
+          "explore": 8,
+          "configure": 7,
+          "reviews": 5,
+          "other": 6
+        },
+        "summary_types": {
+          "Product-oriented": 27,
+          "Recommendations": 33,
+          "Cart": 17,
+          "Unclassified store": 13
+        },
+        "n_unique_summaries": 20,
+        "case_hash": "8ecc2bf311e18616a7ecf539c72f75ec53e94108c67fa147b58bd0e038269b93",
+        "label_hash": "bfacdda5f95b22e2d99f6c5008e37d83d1be3c28fd193c2e1bd687f5d289a4aa",
+        "max_sessions_per_user": 15
+      }
+    ],
+    "software": [
+      "4d3b1f1c1fef93c5e2ea7d104153ea164ba1acbd",
+      "ba1b62e2f6f1ad1e6ae3f5c17796a102daf842d1"
+    ],
+    "arms": [
+      "BASE same Qwen4B without study frameworks",
+      "UXA upstream single observation, planning and action with a local adapter",
+      "UXC community SimulationAgent with local BrowserPort and the same choice task"
+    ],
+    "design": {
+      "primary": "WebShop first unambiguous result set, ordered as shown, no sample selection by observed model results. 1,571 recorded decisions, target full population in study file. First 300 deterministic shuffled records used as a checkpoint.",
+      "conditional": "For WebShop recorded first product opens, evaluate the next decision conditional on that same product. Report joint first-and-second correct separately. Classify but do not require exact product option value.",
+      "additional": "OPeRA filtered official test: first recorded choice, one record per session, user equal-weight and session equal-weight. No intent, history or survey provided. 20 summary contexts. No commercial training.",
+      "order": "First 200 seeded WebShop screens. Second display exchanges first five with last five. Compare selected identity, not human behavior under the alternative ordering.",
+      "tau": "Compare to always choosing the first result, a local token-overlap rule, and a generic no-framework local model. Secondary details: variant if available, else return to results. OP: search and leave-one-user-out summary vote. All descriptive."
+    },
+    "metrics": [
+      "same top decision as recorded person",
+      "nonfirst hits including navigation, and nonfirst product separately",
+      "exact 12-category display-position and aggregate three-group TV",
+      "second-step class distribution, conditional correctness, joint correctness",
+      "model probability mass-based TV and multiclass Brier if supported",
+      "stability of choice under rotation",
+      "paired cluster bootstrap by normalized instruction or anonymized person, 95% percentile intervals, 2000 replications. No worker-independent inference on WebShop."
+    ],
+    "boundaries": [
+      "One local model, different adapters; not original hosted providers. No evaluation of whether any software is human or evades detection.",
+      "Synthetic shopping prompts only; no contact with actual stores or payment systems. No identifiers or raw participant text sent to a hosted model.",
+      "No user-linked traces, raw page histories or generated explanations in final files."
+    ],
+    "privacy": "Inputs from local read-only cases. Decisions not provided until scoring. Ledger does not save displayed product names, prices, participant identifiers, intermediate model plans or free-form output."
+  },
+  "additional_checks_after_initial_results": {
+    "at": "2026-12-28 07:29:02 UTC",
+    "why": "Added after the first OPeRA aggregate (two arms chose search for every summary). Descriptive sensitivity checks only. WebShop UXA first-300 scores not seen.",
+    "op": "Rotate the semantic option list by 1 through 7 for each of the same 20 anonymized views and all three arms. Report how often the category changes. Do not select any best ordering.",
+    "uxa": "Disable the explicit plan in the same UXAgent action adapter. Use a fixed neutral instruction instead. Compare the same fixed first 300 invitations, their 259 detail cases and 20 OPeRA summaries."
+  },
+  "branch_and_UI_checks_after_checkpoint": {
+    "time": "2026-12-28 08:08:02 UTC",
+    "kind": "Supplementary state and interface diagnostics, specified after the initial 300 first and 259 detail model scores and before running the remaining 1271 first and 1095 detail decisions.",
+    "background": "Original estimates use independent one-step restarts. This exploratory check measures conditional branch continuation with the model's own prior page and decision, without inventing human alternatives.",
+    "scope": "All 1354 initial product openings. Duplicate initial inferences only when earlier top prediction was the demonstrated product. Divergence is final and counts as zero joint agreement. All three adapters are kept fixed. Do not look at second-step labels until scoring. No continuing through an unrecorded visit or sampling an alternate.",
+    "method": "Recheck first decisions under the same one-step procedure. Continue on an exact match with the prior view and self-selected item in the same session. Base and UXC retain model input and self-selected option. UXC uses both step callbacks in a single SimulationAgent. UXA retains the same Agent, its initial observation, action and public plan, using its stock memory retrieval for the next plan and act. No personal history, survey or original user traces. Pilot behavior described separately. This is an offline task and two transitions at most.",
+    "replay": "If the fresh first decision differs from the original, it is treated as divergence and reported separately. Compare joint hits against restarting with the same true detail. Show the complete and the disjoint remaining subset as descriptive evidence. A joint estimate of a gated replay, not an open-ended navigation success rate.",
+    "ui": "Local controlled issue matrix: all three first-page semantic branches and seven detail categories, four local state defects per branch with matched healthy controls. Compare actual branch exposure by top choices to deterministic coverage, without crediting the model with detecting an issue. UI result is based on an independent state echo check."
+  },
+  "data_quality": {
+    "preflight_before_correction": {
+      "n": 85,
+      "identical_top_after_scoring_fix": 85,
+      "max_recorded_probability_change": 0,
+      "note": "The initial pilot parser accepted a substring outside the 12 legal options. It was corrected before the full run. The first 85 pilot results were all rerun from scratch and are excluded from the scored ledger as duplicates."
+    },
+    "audit": {
+      "button_remnant": 0,
+      "title_id_leak": 0,
+      "with_price_limit": 1546,
+      "duplicate_titles_price": 18,
+      "one_step_n": 1571,
+      "long": 1148,
+      "matched_chosen_ids": 1354,
+      "raw_matches_details": 1354,
+      "ends_with_study_selection": 1354,
+      "any_buy_action_at_end": 1571,
+      "exposed_external_links": 0,
+      "immediate_choice": 189,
+      "valid_nonopen": 217
+    },
+    "raw_decision_check": {
+      "n": 1571,
+      "raw_first_keys_verified": 1571,
+      "secondary_first_indices_verified": 1571,
+      "product_opens": 1354,
+      "paired_details": 1354,
+      "raw_second_labels_verified": 1354,
+      "second_observed": {
+        "features": 126,
+        "choose": 189,
+        "variant": 645,
+        "back": 269,
+        "description": 111,
+        "search": 14
+      },
+      "after_back": {
+        "open_different_item": 211,
+        "open_same_item": 13,
+        "next_page": 13,
+        "revise": 32
+      },
+      "return_next": {
+        "additional_other_item_on_observed_result_page": 258
+      },
+      "later_study_choice": {
+        "features": 126,
+        "back": 269,
+        "description": 111,
+        "search": 14
+      }
+    },
+    "duplicate_menus": {
+      "n_groups": 10,
+      "size2": 9,
+      "size3": 1,
+      "within_group_disagree": 5,
+      "n_pairs": 12,
+      "same_pairs": 6,
+      "max_deterministic_matches": 16,
+      "n_records": 21
+    },
+    "ambiguous_products": {
+      "duplicated_displays": 18,
+      "duplicate_human_choices": 3
+    },
+    "natural_context": {
+      "oracle": 52,
+      "multi": 14,
+      "more_users": 13,
+      "same_summary_across_users_pair_n": 279,
+      "agree": 121,
+      "op_user_count": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        5,
+        5,
+        5,
+        9,
+        10,
+        11,
+        11,
+        13,
+        15
+      ]
+    },
+    "pacing": "After the first 333 scored decisions the local service was suspended for GPU cooling. Continuation used a load controller and resumed from verified records, without dropping cases. Two-step replay used more conservative pacing.",
+    "branch_repeats": {
+      "original_matches_rechecked": 924,
+      "agreed_on_first": 921,
+      "changed_on_first": 3,
+      "genuine_continuations": 921,
+      "summary": "Selection conditional on the originally observed first opened product. The three UXA repeat disagreements count as divergences. A prior plan response was computed again because no plan text was retained in the ledger. Scores on unchanged branches are reported separately."
+    }
+  },
+  "audited_main_run": {
+    "protocol_and_label_hashes_verified": true,
+    "main": {
+      "unique": 9435,
+      "nonempty_uxa_plans": 3145,
+      "rounded_top_ties": 0,
+      "max_mass_error": 3e-8,
+      "total_recorded_seconds": 4507.86,
+      "paced_rest_seconds": 8168.01
+    },
+    "diagnostics": {
+      "unique": 999,
+      "nonempty_uxa_plans": 140,
+      "rounded_top_ties": 0,
+      "max_mass_error": 2e-8,
+      "total_recorded_seconds": 240.19,
+      "paced_rest_seconds": 377.76
+    },
+    "same_results": {
+      "BASE": {
+        "ws": 250,
+        "dt": 504,
+        "op": 41,
+        "order": 89,
+        "joint": 86
+      },
+      "UXA": {
+        "ws": 461,
+        "dt": 522,
+        "op": 41,
+        "order": 90,
+        "joint": 205
+      },
+      "UXC": {
+        "ws": 230,
+        "dt": 551,
+        "op": 35,
+        "order": 80,
+        "joint": 86
+      }
+    },
+    "digests": {
+      "method-pre-model.json": "209b317210089a19ec539f6a9513b761b0e4a71bf36af2a15b1054fda6533c5e",
+      "decisions.jsonl": "0fab4808f5a408cfda908d36e7219c7106c3db0a0f9102002ba3f8fc15054977",
+      "aux-choice.jsonl": "540a642952d7d74eeeec3d5f5157f8f97517f917c7d49afa7eeb4f0a1a9cd23c",
+      "exploration6.json": "8d86f6e44c86cb99127bc33cba6194eb0cad92b9461071198a8d8905fb8d34f1"
+    },
+    "stimuli_matched": 3015,
+    "actual_primary_utc": [
+      "2026-12-28T07:28:12Z",
+      "2026-12-28T11:11:46Z"
+    ]
+  },
+  "record_checks": {
+    "UXAgent_and_UXCascade": {
+      "fixtures_only": true,
+      "source_blobs": 18,
+      "uxagent_plan_and_act": true,
+      "matrix": 8,
+      "combinations": 4,
+      "cascade_ok": true,
+      "snapshots": 1,
+      "selected_type": "click",
+      "mapping": {
+        "click": "click",
+        "hover": "click",
+        "select_option": "click",
+        "exit": "click",
+        "go_back": "click",
+        "done": "click",
+        "wait": "click",
+        "navigate": "navigate",
+        "type": "type",
+        "scroll": "scroll"
+      }
+    },
+    "interface_cases": {
+      "no_snapshot": {
+        "returned_success": true,
+        "snapshots": 0,
+        "types": [],
+        "n_errors": 0
+      },
+      "done": {
+        "returned_success": true,
+        "snapshots": 1,
+        "types": [
+          "click"
+        ],
+        "n_errors": 0
+      },
+      "flagged": {
+        "returned_success": true,
+        "snapshots": 1,
+        "types": [
+          "click"
+        ],
+        "n_errors": 1
+      },
+      "accepted": {
+        "returned_success": true,
+        "snapshots": 1,
+        "types": [
+          "click"
+        ],
+        "n_errors": 0
+      },
+      "multi_action": {
+        "input_n": 2,
+        "returned": "A",
+        "remembered": 2
+      },
+      "one_auxiliary_note_added_n": 6
+    },
+    "community_preview": {
+      "event": "preview_unit",
+      "source_files_verified": 3,
+      "external_requests": 0,
+      "synthetic_control": true,
+      "summary_substituted": true,
+      "preview_step": 1,
+      "history_len": 3,
+      "future_marker_in_port": true,
+      "cases": [
+        {
+          "selector_or_type_changed": false,
+          "control_state_ok": false,
+          "no_capture": false,
+          "record_error": true,
+          "upstream_changed": false,
+          "upstream_resolved": false,
+          "agrees": true
+        },
+        {
+          "selector_or_type_changed": false,
+          "control_state_ok": true,
+          "no_capture": false,
+          "record_error": false,
+          "upstream_changed": false,
+          "upstream_resolved": false,
+          "agrees": false
+        },
+        {
+          "selector_or_type_changed": true,
+          "control_state_ok": false,
+          "no_capture": false,
+          "record_error": true,
+          "upstream_changed": true,
+          "upstream_resolved": true,
+          "agrees": false
+        },
+        {
+          "selector_or_type_changed": true,
+          "control_state_ok": true,
+          "no_capture": false,
+          "record_error": false,
+          "upstream_changed": true,
+          "upstream_resolved": true,
+          "agrees": true
+        },
+        {
+          "selector_or_type_changed": true,
+          "control_state_ok": false,
+          "no_capture": true,
+          "record_error": true,
+          "upstream_changed": true,
+          "upstream_resolved": true,
+          "agrees": false
+        }
+      ]
+    },
+    "browser_fixture": [
+      {
+        "engine": "PW",
+        "task_n": 40,
+        "checked": 40,
+        "response_200": 40,
+        "goal_ok": 40,
+        "visible_choices": 40,
+        "summary_ok": 40,
+        "readback": 40,
+        "unchanged_tabs": true,
+        "other_requests": 0,
+        "chrome": "159.0.8154.113",
+        "actual_class": "playwright.sync_api._generated",
+        "event": "browser_check"
+      },
+      {
+        "engine": "SF",
+        "task_n": 40,
+        "checked": 40,
+        "response_200": 40,
+        "goal_ok": 40,
+        "visible_choices": 40,
+        "summary_ok": 40,
+        "readback": 40,
+        "unchanged_tabs": true,
+        "other_requests": 0,
+        "chrome": "159.0.8154.113",
+        "actual_class": "patchright.sync_api._generated",
+        "event": "browser_check"
+      }
+    ],
+    "browser_predictions": [
+      {
+        "engine": "PW",
+        "task_n": 40,
+        "checked": 40,
+        "response_200": 40,
+        "goal_ok": 40,
+        "visible_choices": 40,
+        "summary_ok": 40,
+        "readback": 120,
+        "unchanged_tabs": true,
+        "other_requests": 0,
+        "chrome": "159.0.8154.113",
+        "actual_class": "playwright.sync_api._generated",
+        "event": "browser_check"
+      },
+      {
+        "engine": "SF",
+        "task_n": 40,
+        "checked": 40,
+        "response_200": 40,
+        "goal_ok": 40,
+        "visible_choices": 40,
+        "summary_ok": 40,
+        "readback": 120,
+        "unchanged_tabs": true,
+        "other_requests": 0,
+        "chrome": "159.0.8154.113",
+        "actual_class": "patchright.sync_api._generated",
+        "event": "browser_check"
+      },
+      {
+        "event": "actual_choice_checks",
+        "n_screens": 40,
+        "different_arm_selections": 16,
+        "readbacks_per_engine": 120
+      }
+    ],
+    "browser_controls": [
+      {
+        "engine": "PW",
+        "response_200": 80,
+        "echo_ok": 80,
+        "other_requests": 0,
+        "checked": 80,
+        "unchanged_tabs": true,
+        "healthy_ok": 40,
+        "missed": 0,
+        "matched_error": 40,
+        "faults": {
+          "no_update": 10,
+          "wrong_view": 10,
+          "filter_lost": 10,
+          "duplicate": 10
+        },
+        "wrong_modes": 0,
+        "chrome": "159.0.8154.113",
+        "event": "interface_control"
+      },
+      {
+        "engine": "SF",
+        "response_200": 80,
+        "echo_ok": 80,
+        "other_requests": 0,
+        "checked": 80,
+        "unchanged_tabs": true,
+        "healthy_ok": 40,
+        "missed": 0,
+        "matched_error": 40,
+        "faults": {
+          "no_update": 10,
+          "wrong_view": 10,
+          "filter_lost": 10,
+          "duplicate": 10
+        },
+        "wrong_modes": 0,
+        "chrome": "159.0.8154.113",
+        "event": "interface_control"
+      },
+      {
+        "event": "issue_summary",
+        "branches": 10,
+        "healthy_per_browser": 40,
+        "altered_per_browser": 40
+      }
+    ]
+  },
+  "results": {
+    "ws": {
+      "BASE": {
+        "n": 1571,
+        "top_correct": 250,
+        "top_accuracy": 0.159134,
+        "n_groups": 1536,
+        "observed": {
+          "open": 1354,
+          "revise": 108,
+          "more": 109
+        },
+        "predicted": {
+          "open": 1554,
+          "revise": 15,
+          "more": 2
+        },
+        "score_mass": {
+          "open": 1555.222723,
+          "more": 1.723499,
+          "revise": 14.053776
+        },
+        "semantic_tv": 0.127307,
+        "semantic_score_tv": 0.128086,
+        "brier": 1.616076,
+        "mean_probability_on_observed": 0.158912,
+        "mean_peak_probability": 0.953817,
+        "confusion": {
+          "open": {
+            "open": 1346,
+            "revise": 7,
+            "more": 1
+          },
+          "revise": {
+            "open": 101,
+            "revise": 6,
+            "more": 1
+          },
+          "more": {
+            "open": 107,
+            "revise": 2
+          }
+        },
+        "timing_unique_cases": {
+          "p50_s": 0.281,
+          "p95_s": 1.4685
+        },
+        "first_count": 152,
+        "first_rate": 0.096754,
+        "rank_tv": 0.619987,
+        "rank_score_tv": 0.619628,
+        "rank_human": [
+          926,
+          193,
+          91,
+          37,
+          34,
+          16,
+          14,
+          21,
+          8,
+          14,
+          109,
+          108
+        ],
+        "rank_top": [
+          152,
+          213,
+          208,
+          193,
+          141,
+          163,
+          105,
+          159,
+          107,
+          113,
+          2,
+          15
+        ],
+        "rank_score_mass": [
+          153.787041,
+          213.69147,
+          204.778043,
+          194.512797,
+          141.989437,
+          164.797776,
+          106.339454,
+          155.084196,
+          107.564907,
+          112.677604,
+          1.723499,
+          14.053776
+        ],
+        "first": {
+          "n": 926,
+          "correct": 130,
+          "rate": 0.140389
+        },
+        "non_first": {
+          "n": 645,
+          "correct": 120,
+          "rate": 0.186047
+        },
+        "other_product": {
+          "n": 428,
+          "correct": 114,
+          "rate": 0.266355
+        },
+        "not_open": {
+          "n": 217,
+          "correct": 6,
+          "rate": 0.02765
+        },
+        "more": {
+          "n": 109,
+          "correct": 0,
+          "rate": 0
+        },
+        "revise": {
+          "n": 108,
+          "correct": 6,
+          "rate": 0.055556
+        }
+      },
+      "UXA": {
+        "n": 1571,
+        "top_correct": 461,
+        "top_accuracy": 0.293444,
+        "n_groups": 1536,
+        "observed": {
+          "open": 1354,
+          "revise": 108,
+          "more": 109
+        },
+        "predicted": {
+          "open": 1571
+        },
+        "score_mass": {
+          "open": 1570.998122,
+          "more": 0.001876,
+          "revise": 0.000002
+        },
+        "semantic_tv": 0.138129,
+        "semantic_score_tv": 0.138127,
+        "brier": 1.394254,
+        "mean_probability_on_observed": 0.294038,
+        "mean_peak_probability": 0.988488,
+        "confusion": {
+          "open": {
+            "open": 1354
+          },
+          "revise": {
+            "open": 108
+          },
+          "more": {
+            "open": 109
+          }
+        },
+        "timing_unique_cases": {
+          "p50_s": 0.922,
+          "p95_s": 1.562
+        },
+        "plan_status": {
+          "plan_requested": 1571,
+          "plan_empty": 0,
+          "plan_limit": 72
+        },
+        "first_count": 409,
+        "first_rate": 0.260344,
+        "rank_tv": 0.467218,
+        "rank_score_tv": 0.466745,
+        "rank_human": [
+          926,
+          193,
+          91,
+          37,
+          34,
+          16,
+          14,
+          21,
+          8,
+          14,
+          109,
+          108
+        ],
+        "rank_top": [
+          409,
+          258,
+          218,
+          126,
+          100,
+          115,
+          93,
+          89,
+          78,
+          85,
+          0,
+          0
+        ],
+        "rank_score_mass": [
+          409.742198,
+          257.920213,
+          218.337957,
+          125.969484,
+          99.664202,
+          113.368029,
+          95.842224,
+          87.042802,
+          78.824884,
+          84.286129,
+          0.001876,
+          0.000002
+        ],
+        "first": {
+          "n": 926,
+          "correct": 318,
+          "rate": 0.343413
+        },
+        "non_first": {
+          "n": 645,
+          "correct": 143,
+          "rate": 0.221705
+        },
+        "other_product": {
+          "n": 428,
+          "correct": 143,
+          "rate": 0.334112
+        },
+        "not_open": {
+          "n": 217,
+          "correct": 0,
+          "rate": 0
+        },
+        "more": {
+          "n": 109,
+          "correct": 0,
+          "rate": 0
+        },
+        "revise": {
+          "n": 108,
+          "correct": 0,
+          "rate": 0
+        }
+      },
+      "UXC": {
+        "n": 1571,
+        "top_correct": 230,
+        "top_accuracy": 0.146404,
+        "n_groups": 1536,
+        "observed": {
+          "open": 1354,
+          "revise": 108,
+          "more": 109
+        },
+        "predicted": {
+          "open": 1548,
+          "revise": 23
+        },
+        "score_mass": {
+          "open": 1544.497827,
+          "more": 0.133865,
+          "revise": 26.368305
+        },
+        "semantic_tv": 0.123488,
+        "semantic_score_tv": 0.121259,
+        "brier": 1.635392,
+        "mean_probability_on_observed": 0.145958,
+        "mean_peak_probability": 0.948715,
+        "confusion": {
+          "open": {
+            "open": 1342,
+            "revise": 12
+          },
+          "revise": {
+            "open": 97,
+            "revise": 11
+          },
+          "more": {
+            "open": 109
+          }
+        },
+        "timing_unique_cases": {
+          "p50_s": 0.344,
+          "p95_s": 0.6485
+        },
+        "first_count": 110,
+        "first_rate": 0.070019,
+        "rank_tv": 0.642903,
+        "rank_score_tv": 0.63815,
+        "rank_human": [
+          926,
+          193,
+          91,
+          37,
+          34,
+          16,
+          14,
+          21,
+          8,
+          14,
+          109,
+          108
+        ],
+        "rank_top": [
+          110,
+          202,
+          229,
+          209,
+          149,
+          186,
+          131,
+          149,
+          102,
+          81,
+          0,
+          23
+        ],
+        "rank_score_mass": [
+          113.964461,
+          198.51702,
+          224.781159,
+          207.281679,
+          152.33721,
+          188.964795,
+          130.269722,
+          147.57211,
+          100.687818,
+          80.121853,
+          0.133865,
+          26.368305
+        ],
+        "first": {
+          "n": 926,
+          "correct": 96,
+          "rate": 0.103672
+        },
+        "non_first": {
+          "n": 645,
+          "correct": 134,
+          "rate": 0.207752
+        },
+        "other_product": {
+          "n": 428,
+          "correct": 123,
+          "rate": 0.287383
+        },
+        "not_open": {
+          "n": 217,
+          "correct": 11,
+          "rate": 0.050691
+        },
+        "more": {
+          "n": 109,
+          "correct": 0,
+          "rate": 0
+        },
+        "revise": {
+          "n": 108,
+          "correct": 11,
+          "rate": 0.101852
+        }
+      },
+      "first": {
+        "n": 1571,
+        "top_correct": 926,
+        "top_accuracy": 0.589433,
+        "n_groups": 1536,
+        "observed": {
+          "open": 1354,
+          "revise": 108,
+          "more": 109
+        },
+        "predicted": {
+          "open": 1571
+        },
+        "score_mass": {
+          "open": 1571,
+          "more": 0,
+          "revise": 0
+        },
+        "semantic_tv": 0.138129,
+        "semantic_score_tv": 0.138129,
+        "brier": 0.821133,
+        "mean_probability_on_observed": 0.589433,
+        "mean_peak_probability": 1,
+        "confusion": {
+          "open": {
+            "open": 1354
+          },
+          "revise": {
+            "open": 108
+          },
+          "more": {
+            "open": 109
+          }
+        },
+        "first_count": 1571,
+        "first_rate": 1,
+        "rank_tv": 0.410567,
+        "rank_score_tv": 0.410567,
+        "rank_human": [
+          926,
+          193,
+          91,
+          37,
+          34,
+          16,
+          14,
+          21,
+          8,
+          14,
+          109,
+          108
+        ],
+        "rank_top": [
+          1571,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rank_score_mass": [
+          1571,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "first": {
+          "n": 926,
+          "correct": 926,
+          "rate": 1
+        },
+        "non_first": {
+          "n": 645,
+          "correct": 0,
+          "rate": 0
+        },
+        "other_product": {
+          "n": 428,
+          "correct": 0,
+          "rate": 0
+        },
+        "not_open": {
+          "n": 217,
+          "correct": 0,
+          "rate": 0
+        },
+        "more": {
+          "n": 109,
+          "correct": 0,
+          "rate": 0
+        },
+        "revise": {
+          "n": 108,
+          "correct": 0,
+          "rate": 0
+        }
+      },
+      "tokens": {
+        "n": 1571,
+        "top_correct": 616,
+        "top_accuracy": 0.392107,
+        "n_groups": 1536,
+        "observed": {
+          "open": 1354,
+          "revise": 108,
+          "more": 109
+        },
+        "predicted": {
+          "open": 1571
+        },
+        "score_mass": {
+          "open": 1571,
+          "more": 0,
+          "revise": 0
+        },
+        "semantic_tv": 0.138129,
+        "semantic_score_tv": 0.138129,
+        "brier": 1.215786,
+        "mean_probability_on_observed": 0.392107,
+        "mean_peak_probability": 1,
+        "confusion": {
+          "open": {
+            "open": 1354
+          },
+          "revise": {
+            "open": 108
+          },
+          "more": {
+            "open": 109
+          }
+        },
+        "first_count": 667,
+        "first_rate": 0.42457,
+        "rank_tv": 0.302992,
+        "rank_score_tv": 0.302992,
+        "rank_human": [
+          926,
+          193,
+          91,
+          37,
+          34,
+          16,
+          14,
+          21,
+          8,
+          14,
+          109,
+          108
+        ],
+        "rank_top": [
+          667,
+          239,
+          165,
+          106,
+          87,
+          71,
+          65,
+          60,
+          65,
+          46,
+          0,
+          0
+        ],
+        "rank_score_mass": [
+          667,
+          239,
+          165,
+          106,
+          87,
+          71,
+          65,
+          60,
+          65,
+          46,
+          0,
+          0
+        ],
+        "first": {
+          "n": 926,
+          "correct": 477,
+          "rate": 0.515119
+        },
+        "non_first": {
+          "n": 645,
+          "correct": 139,
+          "rate": 0.215504
+        },
+        "other_product": {
+          "n": 428,
+          "correct": 139,
+          "rate": 0.324766
+        },
+        "not_open": {
+          "n": 217,
+          "correct": 0,
+          "rate": 0
+        },
+        "more": {
+          "n": 109,
+          "correct": 0,
+          "rate": 0
+        },
+        "revise": {
+          "n": 108,
+          "correct": 0,
+          "rate": 0
+        }
+      },
+      "cluster_ci": {
+        "BASE": [
+          0.159134,
+          0.141491,
+          0.176924
+        ],
+        "UXA": [
+          0.293444,
+          0.270685,
+          0.315962
+        ],
+        "UXC": [
+          0.146404,
+          0.127778,
+          0.163822
+        ],
+        "first": [
+          0.589433,
+          0.564001,
+          0.613088
+        ],
+        "tokens": [
+          0.392107,
+          0.367207,
+          0.41501
+        ],
+        "UXA_minus_BASE": [
+          0.134309,
+          0.113938,
+          0.154627
+        ],
+        "UXC_minus_BASE": [
+          -0.012731,
+          -0.026786,
+          0.000658
+        ],
+        "UXA_minus_UXC": [
+          0.14704,
+          0.125478,
+          0.168803
+        ],
+        "UXA_minus_first": [
+          -0.29599,
+          -0.327801,
+          -0.265005
+        ],
+        "UXC_minus_first": [
+          -0.44303,
+          -0.476043,
+          -0.41154
+        ]
+      }
+    },
+    "dt": {
+      "BASE": {
+        "n": 1354,
+        "top_correct": 504,
+        "top_accuracy": 0.37223,
+        "n_groups": 1329,
+        "observed": {
+          "features": 126,
+          "choose": 189,
+          "variant": 645,
+          "back": 269,
+          "description": 111,
+          "search": 14
+        },
+        "predicted": {
+          "choose": 785,
+          "variant": 440,
+          "search": 129
+        },
+        "score_mass": {
+          "search": 129.298953,
+          "back": 0.00672,
+          "description": 0.005471,
+          "features": 0.000002,
+          "reviews": 0.000014,
+          "choose": 784.355667,
+          "variant": 440.333172
+        },
+        "semantic_tv": 0.525111,
+        "semantic_score_tv": 0.524856,
+        "brier": 1.244079,
+        "mean_probability_on_observed": 0.37167,
+        "mean_peak_probability": 0.991106,
+        "confusion": {
+          "features": {
+            "choose": 92,
+            "variant": 24,
+            "search": 10
+          },
+          "choose": {
+            "choose": 176,
+            "variant": 5,
+            "search": 8
+          },
+          "variant": {
+            "variant": 325,
+            "choose": 286,
+            "search": 34
+          },
+          "back": {
+            "variant": 69,
+            "search": 64,
+            "choose": 136
+          },
+          "description": {
+            "choose": 85,
+            "variant": 16,
+            "search": 10
+          },
+          "search": {
+            "choose": 10,
+            "search": 3,
+            "variant": 1
+          },
+          "reviews": {}
+        },
+        "timing_unique_cases": {
+          "p50_s": 0.125,
+          "p95_s": 0.172
+        },
+        "recall_variant": {
+          "n": 645,
+          "correct": 325,
+          "rate": 0.503876
+        },
+        "recall_choose": {
+          "n": 189,
+          "correct": 176,
+          "rate": 0.931217
+        },
+        "recall_back": {
+          "n": 269,
+          "correct": 0,
+          "rate": 0
+        },
+        "recall_description": {
+          "n": 111,
+          "correct": 0,
+          "rate": 0
+        },
+        "recall_features": {
+          "n": 126,
+          "correct": 0,
+          "rate": 0
+        },
+        "recall_reviews": {
+          "n": 0,
+          "correct": 0,
+          "rate": null
+        },
+        "recall_search": {
+          "n": 14,
+          "correct": 3,
+          "rate": 0.214286
+        },
+        "when_options": {
+          "n": 973,
+          "correct": 368,
+          "rate": 0.378212
+        },
+        "without_options": {
+          "n": 381,
+          "correct": 136,
+          "rate": 0.356955
+        }
+      },
+      "UXA": {
+        "n": 1354,
+        "top_correct": 522,
+        "top_accuracy": 0.385524,
+        "n_groups": 1329,
+        "observed": {
+          "features": 126,
+          "choose": 189,
+          "variant": 645,
+          "back": 269,
+          "description": 111,
+          "search": 14
+        },
+        "predicted": {
+          "choose": 202,
+          "search": 354,
+          "variant": 569,
+          "description": 165,
+          "features": 64
+        },
+        "score_mass": {
+          "search": 353.999997,
+          "back": 0,
+          "description": 164.950093,
+          "features": 64.04992,
+          "reviews": 0,
+          "choose": 202.190454,
+          "variant": 568.809535
+        },
+        "semantic_tv": 0.300591,
+        "semantic_score_tv": 0.300695,
+        "brier": 1.227582,
+        "mean_probability_on_observed": 0.385325,
+        "mean_peak_probability": 0.998878,
+        "confusion": {
+          "features": {
+            "choose": 21,
+            "search": 32,
+            "variant": 26,
+            "features": 16,
+            "description": 31
+          },
+          "choose": {
+            "search": 42,
+            "description": 58,
+            "choose": 52,
+            "features": 19,
+            "variant": 18
+          },
+          "variant": {
+            "variant": 413,
+            "choose": 85,
+            "search": 126,
+            "description": 13,
+            "features": 8
+          },
+          "back": {
+            "search": 118,
+            "description": 27,
+            "variant": 84,
+            "choose": 27,
+            "features": 13
+          },
+          "description": {
+            "description": 35,
+            "features": 8,
+            "search": 30,
+            "variant": 24,
+            "choose": 14
+          },
+          "search": {
+            "search": 6,
+            "variant": 4,
+            "description": 1,
+            "choose": 3
+          },
+          "reviews": {}
+        },
+        "timing_unique_cases": {
+          "p50_s": 0.485,
+          "p95_s": 1.21835
+        },
+        "plan_status": {
+          "plan_requested": 1354,
+          "plan_empty": 0,
+          "plan_limit": 40
+        },
+        "recall_variant": {
+          "n": 645,
+          "correct": 413,
+          "rate": 0.64031
+        },
+        "recall_choose": {
+          "n": 189,
+          "correct": 52,
+          "rate": 0.275132
+        },
+        "recall_back": {
+          "n": 269,
+          "correct": 0,
+          "rate": 0
+        },
+        "recall_description": {
+          "n": 111,
+          "correct": 35,
+          "rate": 0.315315
+        },
+        "recall_features": {
+          "n": 126,
+          "correct": 16,
+          "rate": 0.126984
+        },
+        "recall_reviews": {
+          "n": 0,
+          "correct": 0,
+          "rate": null
+        },
+        "recall_search": {
+          "n": 14,
+          "correct": 6,
+          "rate": 0.428571
+        },
+        "when_options": {
+          "n": 973,
+          "correct": 441,
+          "rate": 0.453237
+        },
+        "without_options": {
+          "n": 381,
+          "correct": 81,
+          "rate": 0.212598
+        }
+      },
+      "UXC": {
+        "n": 1354,
+        "top_correct": 551,
+        "top_accuracy": 0.406942,
+        "n_groups": 1329,
+        "observed": {
+          "features": 126,
+          "choose": 189,
+          "variant": 645,
+          "back": 269,
+          "description": 111,
+          "search": 14
+        },
+        "predicted": {
+          "choose": 833,
+          "variant": 509,
+          "features": 1,
+          "search": 6,
+          "description": 4,
+          "back": 1
+        },
+        "score_mass": {
+          "search": 5.628719,
+          "back": 0.662794,
+          "description": 4.27731,
+          "features": 1.000077,
+          "reviews": 0.004896,
+          "choose": 831.696955,
+          "variant": 510.729247
+        },
+        "semantic_tv": 0.475628,
+        "semantic_score_tv": 0.474669,
+        "brier": 1.163136,
+        "mean_probability_on_observed": 0.406655,
+        "mean_peak_probability": 0.984243,
+        "confusion": {
+          "features": {
+            "choose": 99,
+            "variant": 25,
+            "search": 1,
+            "description": 1
+          },
+          "choose": {
+            "choose": 183,
+            "variant": 6
+          },
+          "variant": {
+            "variant": 367,
+            "choose": 276,
+            "features": 1,
+            "back": 1
+          },
+          "back": {
+            "variant": 86,
+            "choose": 177,
+            "search": 4,
+            "description": 2
+          },
+          "description": {
+            "choose": 86,
+            "variant": 23,
+            "description": 1,
+            "search": 1
+          },
+          "search": {
+            "choose": 12,
+            "variant": 2
+          },
+          "reviews": {}
+        },
+        "timing_unique_cases": {
+          "p50_s": 0.172,
+          "p95_s": 0.813
+        },
+        "recall_variant": {
+          "n": 645,
+          "correct": 367,
+          "rate": 0.568992
+        },
+        "recall_choose": {
+          "n": 189,
+          "correct": 183,
+          "rate": 0.968254
+        },
+        "recall_back": {
+          "n": 269,
+          "correct": 0,
+          "rate": 0
+        },
+        "recall_description": {
+          "n": 111,
+          "correct": 1,
+          "rate": 0.009009
+        },
+        "recall_features": {
+          "n": 126,
+          "correct": 0,
+          "rate": 0
+        },
+        "recall_reviews": {
+          "n": 0,
+          "correct": 0,
+          "rate": null
+        },
+        "recall_search": {
+          "n": 14,
+          "correct": 0,
+          "rate": 0
+        },
+        "when_options": {
+          "n": 973,
+          "correct": 407,
+          "rate": 0.418294
+        },
+        "without_options": {
+          "n": 381,
+          "correct": 144,
+          "rate": 0.377953
+        }
+      },
+      "if_variant": {
+        "n": 1354,
+        "top_correct": 737,
+        "top_accuracy": 0.544313,
+        "n_groups": 1329,
+        "observed": {
+          "features": 126,
+          "choose": 189,
+          "variant": 645,
+          "back": 269,
+          "description": 111,
+          "search": 14
+        },
+        "predicted": {
+          "back": 381,
+          "variant": 973
+        },
+        "score_mass": {
+          "search": 0,
+          "back": 381,
+          "description": 0,
+          "features": 0,
+          "reviews": 0,
+          "choose": 0,
+          "variant": 973
+        },
+        "semantic_tv": 0.324963,
+        "semantic_score_tv": 0.324963,
+        "brier": 0.911374,
+        "mean_probability_on_observed": 0.544313,
+        "mean_peak_probability": 1,
+        "confusion": {
+          "features": {
+            "back": 81,
+            "variant": 45
+          },
+          "choose": {
+            "back": 143,
+            "variant": 46
+          },
+          "variant": {
+            "variant": 645
+          },
+          "back": {
+            "variant": 177,
+            "back": 92
+          },
+          "description": {
+            "back": 62,
+            "variant": 49
+          },
+          "search": {
+            "variant": 11,
+            "back": 3
+          },
+          "reviews": {}
+        },
+        "recall_variant": {
+          "n": 645,
+          "correct": 645,
+          "rate": 1
+        },
+        "recall_choose": {
+          "n": 189,
+          "correct": 0,
+          "rate": 0
+        },
+        "recall_back": {
+          "n": 269,
+          "correct": 92,
+          "rate": 0.342007
+        },
+        "recall_description": {
+          "n": 111,
+          "correct": 0,
+          "rate": 0
+        },
+        "recall_features": {
+          "n": 126,
+          "correct": 0,
+          "rate": 0
+        },
+        "recall_reviews": {
+          "n": 0,
+          "correct": 0,
+          "rate": null
+        },
+        "recall_search": {
+          "n": 14,
+          "correct": 0,
+          "rate": 0
+        },
+        "when_options": {
+          "n": 973,
+          "correct": 645,
+          "rate": 0.662898
+        },
+        "without_options": {
+          "n": 381,
+          "correct": 92,
+          "rate": 0.24147
+        }
+      },
+      "cluster_ci": {
+        "BASE": [
+          0.37223,
+          0.345615,
+          0.39808
+        ],
+        "UXA": [
+          0.385524,
+          0.358143,
+          0.412548
+        ],
+        "UXC": [
+          0.406942,
+          0.380812,
+          0.43331
+        ],
+        "if_variant": [
+          0.544313,
+          0.516987,
+          0.571439
+        ],
+        "UXA_minus_BASE": [
+          0.013294,
+          -0.014033,
+          0.040682
+        ],
+        "UXC_minus_BASE": [
+          0.034712,
+          0.019131,
+          0.050186
+        ],
+        "UXA_minus_UXC": [
+          -0.021418,
+          -0.047935,
+          0.005956
+        ],
+        "UXA_minus_if_variant": [
+          -0.158789,
+          -0.186406,
+          -0.129071
+        ],
+        "UXC_minus_if_variant": [
+          -0.137371,
+          -0.170822,
+          -0.102864
+        ]
+      }
+    },
+    "op": {
+      "BASE": {
+        "n": 90,
+        "top_correct": 41,
+        "top_accuracy": 0.455556,
+        "n_groups": 15,
+        "observed": {
+          "navigation": 23,
+          "search": 41,
+          "explore": 8,
+          "configure": 7,
+          "reviews": 5,
+          "other": 6
+        },
+        "predicted": {
+          "search": 90
+        },
+        "score_mass": {
+          "search": 89.999998,
+          "explore": 0.000001,
+          "reviews": 0,
+          "configure": 0.000001,
+          "navigation": 0,
+          "purchase_intent": 0,
+          "end": 0,
+          "other": 0
+        },
+        "semantic_tv": 0.544444,
+        "semantic_score_tv": 0.544444,
+        "brier": 1.088889,
+        "mean_probability_on_observed": 0.455556,
+        "mean_peak_probability": 1,
+        "confusion": {
+          "navigation": {
+            "search": 23
+          },
+          "search": {
+            "search": 41
+          },
+          "explore": {
+            "search": 8
+          },
+          "configure": {
+            "search": 7
+          },
+          "reviews": {
+            "search": 5
+          },
+          "other": {
+            "search": 6
+          }
+        },
+        "timing_unique_cases": {
+          "p50_s": 0.1175,
+          "p95_s": 0.1336
+        },
+        "equal_people": 0.495115,
+        "unique_views": 20
+      },
+      "UXA": {
+        "n": 90,
+        "top_correct": 41,
+        "top_accuracy": 0.455556,
+        "n_groups": 15,
+        "observed": {
+          "navigation": 23,
+          "search": 41,
+          "explore": 8,
+          "configure": 7,
+          "reviews": 5,
+          "other": 6
+        },
+        "predicted": {
+          "search": 90
+        },
+        "score_mass": {
+          "search": 90,
+          "explore": 0,
+          "reviews": 0,
+          "configure": 0,
+          "navigation": 0,
+          "purchase_intent": 0,
+          "end": 0,
+          "other": 0
+        },
+        "semantic_tv": 0.544444,
+        "semantic_score_tv": 0.544444,
+        "brier": 1.088889,
+        "mean_probability_on_observed": 0.455556,
+        "mean_peak_probability": 1,
+        "confusion": {
+          "navigation": {
+            "search": 23
+          },
+          "search": {
+            "search": 41
+          },
+          "explore": {
+            "search": 8
+          },
+          "configure": {
+            "search": 7
+          },
+          "reviews": {
+            "search": 5
+          },
+          "other": {
+            "search": 6
+          }
+        },
+        "timing_unique_cases": {
+          "p50_s": 0.5155,
+          "p95_s": 0.77845
+        },
+        "plan_status": {
+          "plan_requested": 20,
+          "plan_empty": 0,
+          "plan_limit": 0
+        },
+        "equal_people": 0.495115,
+        "unique_views": 20
+      },
+      "UXC": {
+        "n": 90,
+        "top_correct": 35,
+        "top_accuracy": 0.388889,
+        "n_groups": 15,
+        "observed": {
+          "navigation": 23,
+          "search": 41,
+          "explore": 8,
+          "configure": 7,
+          "reviews": 5,
+          "other": 6
+        },
+        "predicted": {
+          "explore": 18,
+          "search": 64,
+          "configure": 8
+        },
+        "score_mass": {
+          "search": 64.828927,
+          "explore": 17.205014,
+          "reviews": 0.000856,
+          "configure": 7.960837,
+          "navigation": 0.000015,
+          "purchase_intent": 0.00435,
+          "end": 0,
+          "other": 0
+        },
+        "semantic_tv": 0.377778,
+        "semantic_score_tv": 0.377768,
+        "brier": 1.121531,
+        "mean_probability_on_observed": 0.393561,
+        "mean_peak_probability": 0.942044,
+        "confusion": {
+          "navigation": {
+            "explore": 6,
+            "search": 15,
+            "configure": 2
+          },
+          "search": {
+            "search": 33,
+            "explore": 7,
+            "configure": 1
+          },
+          "explore": {
+            "search": 5,
+            "configure": 3
+          },
+          "configure": {
+            "configure": 2,
+            "search": 4,
+            "explore": 1
+          },
+          "reviews": {
+            "explore": 4,
+            "search": 1
+          },
+          "other": {
+            "search": 6
+          }
+        },
+        "timing_unique_cases": {
+          "p50_s": 0.14,
+          "p95_s": 0.39235
+        },
+        "equal_people": 0.441098,
+        "unique_views": 20
+      },
+      "search": {
+        "n": 90,
+        "top_correct": 41,
+        "top_accuracy": 0.455556,
+        "n_groups": 15,
+        "observed": {
+          "navigation": 23,
+          "search": 41,
+          "explore": 8,
+          "configure": 7,
+          "reviews": 5,
+          "other": 6
+        },
+        "predicted": {
+          "search": 90
+        },
+        "score_mass": {
+          "search": 90,
+          "explore": 0,
+          "reviews": 0,
+          "configure": 0,
+          "navigation": 0,
+          "purchase_intent": 0,
+          "end": 0,
+          "other": 0
+        },
+        "semantic_tv": 0.544444,
+        "semantic_score_tv": 0.544444,
+        "brier": 1.088889,
+        "mean_probability_on_observed": 0.455556,
+        "mean_peak_probability": 1,
+        "confusion": {
+          "navigation": {
+            "search": 23
+          },
+          "search": {
+            "search": 41
+          },
+          "explore": {
+            "search": 8
+          },
+          "configure": {
+            "search": 7
+          },
+          "reviews": {
+            "search": 5
+          },
+          "other": {
+            "search": 6
+          }
+        },
+        "equal_people": 0.495115,
+        "unique_views": 20
+      },
+      "leave_person_out": {
+        "n": 90,
+        "top_correct": 32,
+        "top_accuracy": 0.355556,
+        "n_groups": 15,
+        "observed": {
+          "navigation": 23,
+          "search": 41,
+          "explore": 8,
+          "configure": 7,
+          "reviews": 5,
+          "other": 6
+        },
+        "predicted": {
+          "search": 56,
+          "explore": 6,
+          "navigation": 16,
+          "configure": 7,
+          "reviews": 5
+        },
+        "score_mass": {
+          "search": 56,
+          "explore": 6,
+          "reviews": 5,
+          "configure": 7,
+          "navigation": 16,
+          "purchase_intent": 0,
+          "end": 0,
+          "other": 0
+        },
+        "semantic_tv": 0.166667,
+        "semantic_score_tv": 0.166667,
+        "brier": 1.288889,
+        "mean_probability_on_observed": 0.355556,
+        "mean_peak_probability": 1,
+        "confusion": {
+          "navigation": {
+            "search": 15,
+            "navigation": 2,
+            "configure": 3,
+            "reviews": 2,
+            "explore": 1
+          },
+          "search": {
+            "search": 27,
+            "navigation": 9,
+            "configure": 1,
+            "reviews": 3,
+            "explore": 1
+          },
+          "explore": {
+            "search": 5,
+            "explore": 2,
+            "configure": 1
+          },
+          "configure": {
+            "explore": 2,
+            "search": 2,
+            "navigation": 2,
+            "configure": 1
+          },
+          "reviews": {
+            "search": 4,
+            "navigation": 1
+          },
+          "other": {
+            "navigation": 2,
+            "search": 3,
+            "configure": 1
+          }
+        },
+        "equal_people": 0.42892,
+        "unique_views": 20
+      },
+      "cluster_ci": {
+        "BASE": [
+          0.455556,
+          0.318681,
+          0.625038
+        ],
+        "UXA": [
+          0.455556,
+          0.318681,
+          0.625038
+        ],
+        "UXC": [
+          0.388889,
+          0.275359,
+          0.525011
+        ],
+        "search": [
+          0.455556,
+          0.318681,
+          0.625038
+        ],
+        "leave_person_out": [
+          0.355556,
+          0.289474,
+          0.466702
+        ],
+        "UXA_minus_BASE": [
+          0,
+          0,
+          0
+        ],
+        "UXC_minus_BASE": [
+          -0.066667,
+          -0.178585,
+          0.012666
+        ],
+        "UXA_minus_UXC": [
+          0.066667,
+          -0.012666,
+          0.178585
+        ],
+        "UXA_minus_search": [
+          0,
+          0,
+          0
+        ],
+        "UXC_minus_search": [
+          -0.066667,
+          -0.178585,
+          0.012666
+        ]
+      },
+      "macro_ci": {
+        "BASE": [
+          0.495115,
+          0.307775,
+          0.685717
+        ],
+        "UXA": [
+          0.495115,
+          0.307775,
+          0.685717
+        ],
+        "UXC": [
+          0.441098,
+          0.271296,
+          0.632054
+        ],
+        "search": [
+          0.495115,
+          0.307775,
+          0.685717
+        ],
+        "leave_person_out": [
+          0.42892,
+          0.259688,
+          0.606465
+        ],
+        "UXA_minus_BASE": [
+          0,
+          0,
+          0
+        ],
+        "UXC_minus_BASE": [
+          -0.054017,
+          -0.134017,
+          0.004444
+        ],
+        "UXA_minus_UXC": [
+          0.054017,
+          -0.004444,
+          0.134017
+        ],
+        "UXA_minus_search": [
+          0,
+          0,
+          0
+        ],
+        "UXC_minus_search": [
+          -0.054017,
+          -0.134017,
+          0.004444
+        ]
+      }
+    },
+    "same_two_decisions": {
+      "BASE": {
+        "n": 1354,
+        "first_correct": 244,
+        "second_correct": 504,
+        "both": 86,
+        "joint_rate": 0.063516,
+        "second_given_first": 0.352459
+      },
+      "UXA": {
+        "n": 1354,
+        "first_correct": 461,
+        "second_correct": 522,
+        "both": 205,
+        "joint_rate": 0.151403,
+        "second_given_first": 0.444685
+      },
+      "UXC": {
+        "n": 1354,
+        "first_correct": 219,
+        "second_correct": 551,
+        "both": 86,
+        "joint_rate": 0.063516,
+        "second_given_first": 0.392694
+      },
+      "first": {
+        "n": 1354,
+        "first_correct": 926,
+        "second_correct": 737,
+        "both": 540,
+        "joint_rate": 0.398818,
+        "second_given_first": 0.583153
+      },
+      "tokens": {
+        "n": 1354,
+        "first_correct": 616,
+        "second_correct": 737,
+        "both": 347,
+        "joint_rate": 0.256278,
+        "second_given_first": 0.563312
+      },
+      "paired_goal_ci": {
+        "BASE": [
+          0.063516,
+          0.050258,
+          0.076754
+        ],
+        "UXA": [
+          0.151403,
+          0.132938,
+          0.172083
+        ],
+        "UXC": [
+          0.063516,
+          0.050959,
+          0.077098
+        ],
+        "first": [
+          0.398818,
+          0.372035,
+          0.425598
+        ],
+        "tokens": [
+          0.256278,
+          0.233555,
+          0.279594
+        ],
+        "UXA_minus_BASE": [
+          0.087888,
+          0.069013,
+          0.10759
+        ],
+        "UXC_minus_BASE": [
+          0,
+          -0.010363,
+          0.011079
+        ],
+        "UXA_minus_UXC": [
+          0.087888,
+          0.068098,
+          0.107753
+        ]
+      }
+    },
+    "order_sensitivity": {
+      "BASE": {
+        "n": 200,
+        "kept_same_semantic_choice": 89,
+        "same_identity_or_nav": 0.445,
+        "same_menu_position": 24,
+        "same_position_rate": 0.12,
+        "opened_on_both": 195,
+        "same_product_count": 86,
+        "same_product_if_opened_both": 0.441026,
+        "same_position_products": 21,
+        "same_top_first_before": 20,
+        "same_top_first_reordered": 9,
+        "mean_score_shift": 0.554982
+      },
+      "UXA": {
+        "n": 200,
+        "kept_same_semantic_choice": 90,
+        "same_identity_or_nav": 0.45,
+        "same_menu_position": 23,
+        "same_position_rate": 0.115,
+        "opened_on_both": 200,
+        "same_product_count": 90,
+        "same_product_if_opened_both": 0.45,
+        "same_position_products": 23,
+        "same_top_first_before": 56,
+        "same_top_first_reordered": 23,
+        "mean_score_shift": 0.548681
+      },
+      "UXC": {
+        "n": 200,
+        "kept_same_semantic_choice": 80,
+        "same_identity_or_nav": 0.4,
+        "same_menu_position": 25,
+        "same_position_rate": 0.125,
+        "opened_on_both": 194,
+        "same_product_count": 76,
+        "same_product_if_opened_both": 0.391753,
+        "same_position_products": 21,
+        "same_top_first_before": 12,
+        "same_top_first_reordered": 6,
+        "mean_score_shift": 0.594695
+      }
+    },
+    "equal_inputs_model_behavior": {
+      "BASE": {
+        "n_groups": 10,
+        "disagreement_groups": 0
+      },
+      "UXA": {
+        "n_groups": 10,
+        "disagreement_groups": 0
+      },
+      "UXC": {
+        "n_groups": 10,
+        "disagreement_groups": 0
+      }
+    },
+    "all_timing": {
+      "BASE": {
+        "requested_decisions": 3145,
+        "sum_local_seconds": 904.854,
+        "p50_s": 0.234,
+        "p95_s": 0.984
+      },
+      "UXA": {
+        "requested_decisions": 3145,
+        "sum_local_seconds": 2539.119,
+        "p50_s": 0.843,
+        "p95_s": 1.36
+      },
+      "UXC": {
+        "requested_decisions": 3145,
+        "sum_local_seconds": 1063.883,
+        "p50_s": 0.328,
+        "p95_s": 0.809
+      }
+    },
+    "robustness": {
+      "BASE": {
+        "ws_n": 1571,
+        "same_display_choice": 250,
+        "strict_count": 250,
+        "duplicate_display_count": 18,
+        "human_choice_duplicated_count": 3,
+        "n_distinct_cases": 1553,
+        "distinct_display_correct": 246,
+        "expected_if_unrelated": 0.090929,
+        "cohen_kappa": 0.075027,
+        "conditional_variants": {
+          "variants_not_available": [
+            136,
+            381
+          ],
+          "variants_up_to_12": [
+            194,
+            615
+          ],
+          "variants_above_12": [
+            174,
+            358
+          ]
+        },
+        "selected_intersection": 176,
+        "selected_by_agent": 785,
+        "selected_by_human": 189,
+        "natural_user_sensitivity": {
+          "n": 90,
+          "people": 15,
+          "person_macro_5plus": 0.491859,
+          "people_5plus": 9
+        }
+      },
+      "UXA": {
+        "ws_n": 1571,
+        "same_display_choice": 461,
+        "strict_count": 461,
+        "duplicate_display_count": 18,
+        "human_choice_duplicated_count": 3,
+        "n_distinct_cases": 1553,
+        "distinct_display_correct": 456,
+        "expected_if_unrelated": 0.187701,
+        "cohen_kappa": 0.130177,
+        "conditional_variants": {
+          "variants_not_available": [
+            81,
+            381
+          ],
+          "variants_up_to_12": [
+            273,
+            615
+          ],
+          "variants_above_12": [
+            168,
+            358
+          ]
+        },
+        "selected_intersection": 52,
+        "selected_by_agent": 202,
+        "selected_by_human": 189,
+        "natural_user_sensitivity": {
+          "n": 90,
+          "people": 15,
+          "person_macro_5plus": 0.491859,
+          "people_5plus": 9
+        }
+      },
+      "UXC": {
+        "ws_n": 1571,
+        "same_display_choice": 230,
+        "strict_count": 230,
+        "duplicate_display_count": 18,
+        "human_choice_duplicated_count": 3,
+        "n_distinct_cases": 1553,
+        "distinct_display_correct": 225,
+        "expected_if_unrelated": 0.075711,
+        "cohen_kappa": 0.076484,
+        "conditional_variants": {
+          "variants_not_available": [
+            144,
+            381
+          ],
+          "variants_up_to_12": [
+            225,
+            615
+          ],
+          "variants_above_12": [
+            182,
+            358
+          ]
+        },
+        "selected_intersection": 183,
+        "selected_by_agent": 833,
+        "selected_by_human": 189,
+        "natural_user_sensitivity": {
+          "n": 90,
+          "people": 15,
+          "person_macro_5plus": 0.40183,
+          "people_5plus": 9
+        }
+      }
+    },
+    "arm_pairs": {
+      "ws": {
+        "UXA_vs_UXC": {
+          "n": 1571,
+          "same_choice": 894,
+          "both_match": 188,
+          "left_only": 273,
+          "right_only": 42
+        },
+        "UXA_vs_BASE": {
+          "n": 1571,
+          "same_choice": 872,
+          "both_match": 209,
+          "left_only": 252,
+          "right_only": 41
+        },
+        "UXC_vs_BASE": {
+          "n": 1571,
+          "same_choice": 1156,
+          "both_match": 179,
+          "left_only": 51,
+          "right_only": 71
+        }
+      },
+      "dt": {
+        "UXA_vs_UXC": {
+          "n": 1354,
+          "same_choice": 612,
+          "both_match": 356,
+          "left_only": 166,
+          "right_only": 195
+        },
+        "UXA_vs_BASE": {
+          "n": 1354,
+          "same_choice": 677,
+          "both_match": 330,
+          "left_only": 192,
+          "right_only": 174
+        },
+        "UXC_vs_BASE": {
+          "n": 1354,
+          "same_choice": 1120,
+          "both_match": 473,
+          "left_only": 78,
+          "right_only": 31
+        }
+      },
+      "op": {
+        "UXA_vs_UXC": {
+          "n": 90,
+          "same_choice": 64,
+          "both_match": 33,
+          "left_only": 8,
+          "right_only": 2
+        },
+        "UXA_vs_BASE": {
+          "n": 90,
+          "same_choice": 90,
+          "both_match": 41,
+          "left_only": 0,
+          "right_only": 0
+        },
+        "UXC_vs_BASE": {
+          "n": 90,
+          "same_choice": 64,
+          "both_match": 33,
+          "left_only": 2,
+          "right_only": 8
+        }
+      }
+    },
+    "plans": {
+      "ws": {
+        "requested_unique": 1571,
+        "empty": 0,
+        "hit_limit": 72,
+        "median_plan_tokens": 17,
+        "analysis_excluding_limits": {
+          "n": 1499,
+          "uxa": 420,
+          "uxc": 218,
+          "base": 234
+        }
+      },
+      "dt": {
+        "requested_unique": 1354,
+        "empty": 0,
+        "hit_limit": 40,
+        "median_plan_tokens": 9,
+        "analysis_excluding_limits": {
+          "n": 1314,
+          "uxa": 498,
+          "uxc": 536,
+          "base": 491
+        }
+      },
+      "op": {
+        "requested_unique": 20,
+        "empty": 0,
+        "hit_limit": 0,
+        "median_plan_tokens": 6,
+        "analysis_excluding_limits": {
+          "n": 90,
+          "uxa": 41,
+          "uxc": 35,
+          "base": 41
+        }
+      }
+    },
+    "ledger": {
+      "counts_by_part": {
+        "dt-BASE": 1354,
+        "dt-UXA": 1354,
+        "dt-UXC": 1354,
+        "op-BASE": 20,
+        "op-UXA": 20,
+        "op-UXC": 20,
+        "rot-BASE": 200,
+        "rot-UXA": 200,
+        "rot-UXC": 200,
+        "ws-BASE": 1571,
+        "ws-UXA": 1571,
+        "ws-UXC": 1571
+      },
+      "calls_by_pacing": {
+        "initial-BASE": 293,
+        "initial-UXA": 20,
+        "initial-UXC": 20,
+        "load_limited-BASE": 2852,
+        "load_limited-UXA": 3125,
+        "load_limited-UXC": 3125
+      },
+      "utc_min": "2026-12-28T07:28:12Z",
+      "utc_max": "2026-12-28T11:11:46Z",
+      "unique_decisions": 9435
+    },
+    "extra_checks": {
+      "aux_count": 999,
+      "order_test": {
+        "BASE": {
+          "orig_n": 90,
+          "distinct_inputs": 20,
+          "correct_by_shift": [
+            41,
+            41,
+            38,
+            42,
+            41,
+            41,
+            41,
+            41
+          ],
+          "max_minus_min_correct": 4,
+          "shifted_same_category_n": 563,
+          "shifted_evals_weighted": 630,
+          "semantic_consistency_unique": 0.828571,
+          "same_category_unique_8of8": 10,
+          "always_first_unique": 0,
+          "first_menu_share_all": 0.205556,
+          "search_share_all": 0.906944,
+          "weighted_counts": {
+            "search": 653,
+            "explore": 0,
+            "reviews": 22,
+            "configure": 24,
+            "navigation": 9,
+            "purchase_intent": 12,
+            "end": 0,
+            "other": 0
+          },
+          "score_weighted_as_90_per_shift": 0.452778
+        },
+        "UXA": {
+          "orig_n": 90,
+          "distinct_inputs": 20,
+          "correct_by_shift": [
+            41,
+            41,
+            41,
+            41,
+            44,
+            41,
+            41,
+            41
+          ],
+          "max_minus_min_correct": 3,
+          "shifted_same_category_n": 613,
+          "shifted_evals_weighted": 630,
+          "semantic_consistency_unique": 0.957143,
+          "same_category_unique_8of8": 14,
+          "always_first_unique": 0,
+          "first_menu_share_all": 0.148611,
+          "search_share_all": 0.976389,
+          "weighted_counts": {
+            "search": 703,
+            "explore": 0,
+            "reviews": 0,
+            "configure": 0,
+            "navigation": 17,
+            "purchase_intent": 0,
+            "end": 0,
+            "other": 0
+          },
+          "score_weighted_as_90_per_shift": 0.459722
+        },
+        "UXC": {
+          "orig_n": 90,
+          "distinct_inputs": 20,
+          "correct_by_shift": [
+            35,
+            41,
+            42,
+            22,
+            35,
+            29,
+            34,
+            39
+          ],
+          "max_minus_min_correct": 20,
+          "shifted_same_category_n": 436,
+          "shifted_evals_weighted": 630,
+          "semantic_consistency_unique": 0.514286,
+          "same_category_unique_8of8": 2,
+          "always_first_unique": 0,
+          "first_menu_share_all": 0.145833,
+          "search_share_all": 0.670833,
+          "weighted_counts": {
+            "search": 483,
+            "explore": 119,
+            "reviews": 0,
+            "configure": 54,
+            "navigation": 0,
+            "purchase_intent": 64,
+            "end": 0,
+            "other": 0
+          },
+          "score_weighted_as_90_per_shift": 0.384722
+        }
+      },
+      "planning": {
+        "op": {
+          "n": 90,
+          "with_plan": 41,
+          "without_plan": 6,
+          "same_choice": 5,
+          "only_with_plan": 41,
+          "only_without_plan": 6,
+          "action_only_p50": 0.109,
+          "plan_then_action_p50": 0.5155,
+          "paired_diff_interval": [
+            0.388889,
+            0.21971,
+            0.591604
+          ],
+          "semantic_tv_with": 0.544444,
+          "semantic_tv_without": 0.844444
+        },
+        "ws": {
+          "n": 300,
+          "with_plan": 95,
+          "without_plan": 54,
+          "same_choice": 183,
+          "only_with_plan": 47,
+          "only_without_plan": 6,
+          "action_only_p50": 0.282,
+          "plan_then_action_p50": 0.923,
+          "paired_diff_interval": [
+            0.136667,
+            0.093645,
+            0.183333
+          ],
+          "semantic_tv_with": 0.136667,
+          "semantic_tv_without": 0.136667
+        },
+        "dt": {
+          "n": 259,
+          "with_plan": 98,
+          "without_plan": 63,
+          "same_choice": 70,
+          "only_with_plan": 62,
+          "only_without_plan": 27,
+          "action_only_p50": 0.156,
+          "plan_then_action_p50": 0.484,
+          "paired_diff_interval": [
+            0.135135,
+            0.065637,
+            0.205426
+          ],
+          "semantic_tv_with": 0.30888,
+          "semantic_tv_without": 0.737452
+        }
+      }
+    }
+  },
+  "additional_strata": {
+    "all": {
+      "n": 1571,
+      "by_strategy": {
+        "BASE": 250,
+        "UXA": 461,
+        "UXC": 230,
+        "tokens": 616,
+        "first": 926
+      },
+      "signal": {
+        "UXA_minus_tokens": [
+          -0.098663,
+          -0.12548,
+          -0.071562
+        ],
+        "UXA_minus_BASE": [
+          0.134309,
+          0.113938,
+          0.154627
+        ]
+      },
+      "only_uxa": 164,
+      "only_token": 319,
+      "both": 297
+    },
+    "first": {
+      "n": 926,
+      "by_strategy": {
+        "BASE": 130,
+        "UXA": 318,
+        "UXC": 96,
+        "tokens": 477,
+        "first": 926
+      },
+      "signal": {
+        "UXA_minus_tokens": [
+          -0.171706,
+          -0.21076,
+          -0.134693
+        ],
+        "UXA_minus_BASE": [
+          0.203024,
+          0.174378,
+          0.231687
+        ]
+      },
+      "only_uxa": 90,
+      "only_token": 249,
+      "both": 228
+    },
+    "other_products": {
+      "n": 428,
+      "by_strategy": {
+        "BASE": 114,
+        "UXA": 143,
+        "UXC": 123,
+        "tokens": 139,
+        "first": 0
+      },
+      "signal": {
+        "UXA_minus_tokens": [
+          0.009346,
+          -0.046404,
+          0.063529
+        ],
+        "UXA_minus_BASE": [
+          0.067757,
+          0.027967,
+          0.108803
+        ]
+      },
+      "only_uxa": 74,
+      "only_token": 70,
+      "both": 69
+    },
+    "not_first": {
+      "n": 645,
+      "by_strategy": {
+        "BASE": 120,
+        "UXA": 143,
+        "UXC": 134,
+        "tokens": 139,
+        "first": 0
+      },
+      "signal": {
+        "UXA_minus_tokens": [
+          0.006202,
+          -0.028037,
+          0.043614
+        ],
+        "UXA_minus_BASE": [
+          0.035659,
+          0.00623,
+          0.065116
+        ]
+      },
+      "only_uxa": 74,
+      "only_token": 70,
+      "both": 69
+    },
+    "navigation": {
+      "n": 217,
+      "by_strategy": {
+        "BASE": 6,
+        "UXA": 0,
+        "UXC": 11,
+        "tokens": 0,
+        "first": 0
+      },
+      "signal": {
+        "UXA_minus_tokens": [
+          0,
+          0,
+          0
+        ],
+        "UXA_minus_BASE": [
+          -0.02765,
+          -0.050691,
+          -0.009174
+        ]
+      },
+      "only_uxa": 0,
+      "only_token": 0,
+      "both": 0
+    }
+  },
+  "same_case_coverage_by_decision_category": {
+    "ws": {
+      "human": {
+        "per_class": {
+          "open": {
+            "human": 1354,
+            "reached": 1354,
+            "same_on_record": 1354
+          },
+          "more": {
+            "human": 109,
+            "reached": 109,
+            "same_on_record": 109
+          },
+          "revise": {
+            "human": 108,
+            "reached": 108,
+            "same_on_record": 108
+          }
+        },
+        "covered": 3,
+        "matched_classes": 3,
+        "same_total": 1571
+      },
+      "BASE": {
+        "per_class": {
+          "open": {
+            "human": 1354,
+            "reached": 1554,
+            "same_on_record": 1346
+          },
+          "more": {
+            "human": 109,
+            "reached": 2,
+            "same_on_record": 0
+          },
+          "revise": {
+            "human": 108,
+            "reached": 15,
+            "same_on_record": 6
+          }
+        },
+        "covered": 3,
+        "matched_classes": 2,
+        "same_total": 1352
+      },
+      "UXA": {
+        "per_class": {
+          "open": {
+            "human": 1354,
+            "reached": 1571,
+            "same_on_record": 1354
+          },
+          "more": {
+            "human": 109,
+            "reached": 0,
+            "same_on_record": 0
+          },
+          "revise": {
+            "human": 108,
+            "reached": 0,
+            "same_on_record": 0
+          }
+        },
+        "covered": 1,
+        "matched_classes": 1,
+        "same_total": 1354
+      },
+      "UXC": {
+        "per_class": {
+          "open": {
+            "human": 1354,
+            "reached": 1548,
+            "same_on_record": 1342
+          },
+          "more": {
+            "human": 109,
+            "reached": 0,
+            "same_on_record": 0
+          },
+          "revise": {
+            "human": 108,
+            "reached": 23,
+            "same_on_record": 11
+          }
+        },
+        "covered": 2,
+        "matched_classes": 2,
+        "same_total": 1353
+      },
+      "any": {
+        "per_class": {
+          "open": {
+            "human": 1354,
+            "reached": 1571,
+            "same_on_record": 1354
+          },
+          "more": {
+            "human": 109,
+            "reached": 2,
+            "same_on_record": 0
+          },
+          "revise": {
+            "human": 108,
+            "reached": 29,
+            "same_on_record": 12
+          }
+        },
+        "covered": 3,
+        "matched_classes": 2,
+        "same_total": 1366
+      }
+    },
+    "dt": {
+      "human": {
+        "per_class": {
+          "variant": {
+            "human": 645,
+            "reached": 645,
+            "same_on_record": 645
+          },
+          "back": {
+            "human": 269,
+            "reached": 269,
+            "same_on_record": 269
+          },
+          "description": {
+            "human": 111,
+            "reached": 111,
+            "same_on_record": 111
+          },
+          "features": {
+            "human": 126,
+            "reached": 126,
+            "same_on_record": 126
+          },
+          "reviews": {
+            "human": 0,
+            "reached": 0,
+            "same_on_record": 0
+          },
+          "choose": {
+            "human": 189,
+            "reached": 189,
+            "same_on_record": 189
+          },
+          "search": {
+            "human": 14,
+            "reached": 14,
+            "same_on_record": 14
+          }
+        },
+        "covered": 6,
+        "matched_classes": 6,
+        "same_total": 1354
+      },
+      "BASE": {
+        "per_class": {
+          "variant": {
+            "human": 645,
+            "reached": 440,
+            "same_on_record": 325
+          },
+          "back": {
+            "human": 269,
+            "reached": 0,
+            "same_on_record": 0
+          },
+          "description": {
+            "human": 111,
+            "reached": 0,
+            "same_on_record": 0
+          },
+          "features": {
+            "human": 126,
+            "reached": 0,
+            "same_on_record": 0
+          },
+          "reviews": {
+            "human": 0,
+            "reached": 0,
+            "same_on_record": 0
+          },
+          "choose": {
+            "human": 189,
+            "reached": 785,
+            "same_on_record": 176
+          },
+          "search": {
+            "human": 14,
+            "reached": 129,
+            "same_on_record": 3
+          }
+        },
+        "covered": 3,
+        "matched_classes": 3,
+        "same_total": 504
+      },
+      "UXA": {
+        "per_class": {
+          "variant": {
+            "human": 645,
+            "reached": 569,
+            "same_on_record": 413
+          },
+          "back": {
+            "human": 269,
+            "reached": 0,
+            "same_on_record": 0
+          },
+          "description": {
+            "human": 111,
+            "reached": 165,
+            "same_on_record": 35
+          },
+          "features": {
+            "human": 126,
+            "reached": 64,
+            "same_on_record": 16
+          },
+          "reviews": {
+            "human": 0,
+            "reached": 0,
+            "same_on_record": 0
+          },
+          "choose": {
+            "human": 189,
+            "reached": 202,
+            "same_on_record": 52
+          },
+          "search": {
+            "human": 14,
+            "reached": 354,
+            "same_on_record": 6
+          }
+        },
+        "covered": 5,
+        "matched_classes": 5,
+        "same_total": 522
+      },
+      "UXC": {
+        "per_class": {
+          "variant": {
+            "human": 645,
+            "reached": 509,
+            "same_on_record": 367
+          },
+          "back": {
+            "human": 269,
+            "reached": 1,
+            "same_on_record": 0
+          },
+          "description": {
+            "human": 111,
+            "reached": 4,
+            "same_on_record": 1
+          },
+          "features": {
+            "human": 126,
+            "reached": 1,
+            "same_on_record": 0
+          },
+          "reviews": {
+            "human": 0,
+            "reached": 0,
+            "same_on_record": 0
+          },
+          "choose": {
+            "human": 189,
+            "reached": 833,
+            "same_on_record": 183
+          },
+          "search": {
+            "human": 14,
+            "reached": 6,
+            "same_on_record": 0
+          }
+        },
+        "covered": 6,
+        "matched_classes": 3,
+        "same_total": 551
+      },
+      "any": {
+        "per_class": {
+          "variant": {
+            "human": 645,
+            "reached": 683,
+            "same_on_record": 483
+          },
+          "back": {
+            "human": 269,
+            "reached": 1,
+            "same_on_record": 0
+          },
+          "description": {
+            "human": 111,
+            "reached": 167,
+            "same_on_record": 36
+          },
+          "features": {
+            "human": 126,
+            "reached": 64,
+            "same_on_record": 16
+          },
+          "reviews": {
+            "human": 0,
+            "reached": 0,
+            "same_on_record": 0
+          },
+          "choose": {
+            "human": 189,
+            "reached": 912,
+            "same_on_record": 185
+          },
+          "search": {
+            "human": 14,
+            "reached": 365,
+            "same_on_record": 6
+          }
+        },
+        "covered": 6,
+        "matched_classes": 5,
+        "same_total": 726
+      }
+    }
+  },
+  "outputs": {
+    "chart": {
+      "name": "S12_UX_Human_Model_Choices_20261228.png",
+      "sha256": "fb71328b2492d1da447c3b2a638abf94be182f1519374a28f59a917b2e9ae880"
+    }
+  },
+  "conditional_step_replay": {
+    "n_repeated_original_opens": 924,
+    "by_cohort": {
+      "all": {
+        "BASE": {
+          "n": 1354,
+          "opened": 244,
+          "first_changed": 0,
+          "second_changed": 47,
+          "gained": 26,
+          "lost": 8,
+          "prior_available": 0,
+          "events_twice": 0,
+          "limit": 0,
+          "empty": 0,
+          "joint_with_history": 104,
+          "joint_restart": 86,
+          "joint_with_history_rate": 0.076809,
+          "after_open_rate": 0.42623,
+          "observed": {
+            "features": 20,
+            "back": 33,
+            "description": 24,
+            "variant": 122,
+            "choose": 43,
+            "search": 2
+          },
+          "restarted": {
+            "choose": 182,
+            "variant": 60,
+            "search": 2
+          },
+          "retained_history": {
+            "choose": 158,
+            "variant": 84,
+            "description": 2
+          }
+        },
+        "UXA": {
+          "n": 1354,
+          "opened": 461,
+          "first_changed": 3,
+          "second_changed": 254,
+          "gained": 38,
+          "lost": 96,
+          "prior_available": 458,
+          "events_twice": 0,
+          "limit": 1,
+          "empty": 0,
+          "joint_with_history": 145,
+          "joint_restart": 205,
+          "joint_with_history_rate": 0.10709,
+          "after_open_rate": 0.314534,
+          "observed": {
+            "features": 43,
+            "variant": 247,
+            "description": 35,
+            "back": 56,
+            "choose": 71,
+            "search": 6
+          },
+          "restarted": {
+            "choose": 102,
+            "variant": 207,
+            "features": 27,
+            "search": 63,
+            "description": 59
+          },
+          "retained_history": {
+            "choose": 159,
+            "variant": 135,
+            "description": 142,
+            "reviews": 2,
+            "features": 19,
+            "search": 1
+          }
+        },
+        "UXC": {
+          "n": 1354,
+          "opened": 219,
+          "first_changed": 0,
+          "second_changed": 38,
+          "gained": 22,
+          "lost": 6,
+          "prior_available": 0,
+          "events_twice": 219,
+          "limit": 0,
+          "empty": 0,
+          "joint_with_history": 102,
+          "joint_restart": 86,
+          "joint_with_history_rate": 0.075332,
+          "after_open_rate": 0.465753,
+          "observed": {
+            "features": 18,
+            "back": 27,
+            "variant": 118,
+            "description": 18,
+            "choose": 36,
+            "search": 2
+          },
+          "restarted": {
+            "choose": 150,
+            "variant": 69
+          },
+          "retained_history": {
+            "choose": 124,
+            "variant": 95
+          }
+        },
+        "cluster_ci": {
+          "BASE": [
+            0.076809,
+            0.062963,
+            0.091515
+          ],
+          "BASE_changed": [
+            0.013294,
+            0.005158,
+            0.022157
+          ],
+          "UXA": [
+            0.10709,
+            0.090842,
+            0.123796
+          ],
+          "UXA_changed": [
+            -0.044313,
+            -0.060945,
+            -0.027951
+          ],
+          "UXC": [
+            0.075332,
+            0.061991,
+            0.090439
+          ],
+          "UXC_changed": [
+            0.011817,
+            0.004435,
+            0.019897
+          ],
+          "UXA_minus_BASE": [
+            0.030281,
+            0.012528,
+            0.047692
+          ],
+          "UXC_minus_BASE": [
+            -0.001477,
+            -0.012537,
+            0.009665
+          ]
+        }
+      },
+      "first_checkpoint": {
+        "BASE": {
+          "n": 259,
+          "opened": 54,
+          "first_changed": 0,
+          "second_changed": 11,
+          "gained": 8,
+          "lost": 1,
+          "prior_available": 0,
+          "events_twice": 0,
+          "limit": 0,
+          "empty": 0,
+          "joint_with_history": 23,
+          "joint_restart": 16,
+          "joint_with_history_rate": 0.088803,
+          "after_open_rate": 0.425926,
+          "observed": {
+            "description": 8,
+            "back": 5,
+            "variant": 29,
+            "choose": 10,
+            "features": 2
+          },
+          "restarted": {
+            "choose": 42,
+            "variant": 11,
+            "search": 1
+          },
+          "retained_history": {
+            "choose": 37,
+            "variant": 17
+          }
+        },
+        "UXA": {
+          "n": 259,
+          "opened": 95,
+          "first_changed": 1,
+          "second_changed": 50,
+          "gained": 13,
+          "lost": 18,
+          "prior_available": 94,
+          "events_twice": 0,
+          "limit": 0,
+          "empty": 0,
+          "joint_with_history": 35,
+          "joint_restart": 41,
+          "joint_with_history_rate": 0.135135,
+          "after_open_rate": 0.368421,
+          "observed": {
+            "description": 9,
+            "variant": 56,
+            "features": 6,
+            "choose": 13,
+            "back": 8,
+            "search": 2
+          },
+          "restarted": {
+            "features": 3,
+            "variant": 43,
+            "choose": 18,
+            "search": 17,
+            "description": 13
+          },
+          "retained_history": {
+            "description": 28,
+            "choose": 33,
+            "variant": 29,
+            "features": 4
+          }
+        },
+        "UXC": {
+          "n": 259,
+          "opened": 47,
+          "first_changed": 0,
+          "second_changed": 6,
+          "gained": 5,
+          "lost": 1,
+          "prior_available": 0,
+          "events_twice": 47,
+          "limit": 0,
+          "empty": 0,
+          "joint_with_history": 23,
+          "joint_restart": 19,
+          "joint_with_history_rate": 0.088803,
+          "after_open_rate": 0.489362,
+          "observed": {
+            "variant": 24,
+            "description": 7,
+            "choose": 9,
+            "back": 4,
+            "features": 2,
+            "search": 1
+          },
+          "restarted": {
+            "choose": 32,
+            "variant": 15
+          },
+          "retained_history": {
+            "choose": 28,
+            "variant": 19
+          }
+        },
+        "cluster_ci": {
+          "BASE": [
+            0.088803,
+            0.054264,
+            0.124031
+          ],
+          "BASE_changed": [
+            0.027027,
+            0.003876,
+            0.050193
+          ],
+          "UXA": [
+            0.135135,
+            0.092664,
+            0.177606
+          ],
+          "UXA_changed": [
+            -0.023166,
+            -0.068966,
+            0.01938
+          ],
+          "UXC": [
+            0.088803,
+            0.057471,
+            0.124031
+          ],
+          "UXC_changed": [
+            0.015444,
+            0,
+            0.034884
+          ],
+          "UXA_minus_BASE": [
+            0.046332,
+            0.003876,
+            0.088803
+          ],
+          "UXC_minus_BASE": [
+            0,
+            -0.023256,
+            0.026923
+          ]
+        }
+      },
+      "later": {
+        "BASE": {
+          "n": 1095,
+          "opened": 190,
+          "first_changed": 0,
+          "second_changed": 36,
+          "gained": 18,
+          "lost": 7,
+          "prior_available": 0,
+          "events_twice": 0,
+          "limit": 0,
+          "empty": 0,
+          "joint_with_history": 81,
+          "joint_restart": 70,
+          "joint_with_history_rate": 0.073973,
+          "after_open_rate": 0.426316,
+          "observed": {
+            "features": 18,
+            "back": 28,
+            "variant": 93,
+            "choose": 33,
+            "description": 16,
+            "search": 2
+          },
+          "restarted": {
+            "choose": 140,
+            "variant": 49,
+            "search": 1
+          },
+          "retained_history": {
+            "choose": 121,
+            "variant": 67,
+            "description": 2
+          }
+        },
+        "UXA": {
+          "n": 1095,
+          "opened": 366,
+          "first_changed": 2,
+          "second_changed": 204,
+          "gained": 25,
+          "lost": 78,
+          "prior_available": 364,
+          "events_twice": 0,
+          "limit": 1,
+          "empty": 0,
+          "joint_with_history": 110,
+          "joint_restart": 164,
+          "joint_with_history_rate": 0.100457,
+          "after_open_rate": 0.300546,
+          "observed": {
+            "features": 37,
+            "variant": 191,
+            "back": 48,
+            "choose": 58,
+            "description": 26,
+            "search": 4
+          },
+          "restarted": {
+            "choose": 84,
+            "variant": 164,
+            "search": 46,
+            "description": 46,
+            "features": 24
+          },
+          "retained_history": {
+            "choose": 126,
+            "variant": 106,
+            "description": 114,
+            "reviews": 2,
+            "features": 15,
+            "search": 1
+          }
+        },
+        "UXC": {
+          "n": 1095,
+          "opened": 172,
+          "first_changed": 0,
+          "second_changed": 32,
+          "gained": 17,
+          "lost": 5,
+          "prior_available": 0,
+          "events_twice": 172,
+          "limit": 0,
+          "empty": 0,
+          "joint_with_history": 79,
+          "joint_restart": 67,
+          "joint_with_history_rate": 0.072146,
+          "after_open_rate": 0.459302,
+          "observed": {
+            "features": 16,
+            "back": 23,
+            "variant": 94,
+            "description": 11,
+            "choose": 27,
+            "search": 1
+          },
+          "restarted": {
+            "choose": 118,
+            "variant": 54
+          },
+          "retained_history": {
+            "choose": 96,
+            "variant": 76
+          }
+        },
+        "cluster_ci": {
+          "BASE": [
+            0.073973,
+            0.059524,
+            0.089584
+          ],
+          "BASE_changed": [
+            0.010046,
+            0.000915,
+            0.019249
+          ],
+          "UXA": [
+            0.100457,
+            0.082791,
+            0.117005
+          ],
+          "UXA_changed": [
+            -0.049315,
+            -0.067705,
+            -0.031163
+          ],
+          "UXC": [
+            0.072146,
+            0.057533,
+            0.088268
+          ],
+          "UXC_changed": [
+            0.010959,
+            0.003643,
+            0.019982
+          ],
+          "UXA_minus_BASE": [
+            0.026484,
+            0.007306,
+            0.044749
+          ],
+          "UXC_minus_BASE": [
+            -0.001826,
+            -0.013724,
+            0.010055
+          ]
+        }
+      }
+    },
+    "digest": "0fc69a9600b4ef2da3a7c65aac7bc27d4743fa4d67eb1aebf4da5694c787c148"
+  },
+  "replay_crosscheck": {
+    "BASE": {
+      "all": {
+        "after_history": 104,
+        "without_history": 86,
+        "both_correct": 78,
+        "changed": 47,
+        "human_back_reached": 33,
+        "back_hit": 0,
+        "returns_suggested": 0
+      },
+      "first_checkpoint": {
+        "after_history": 23,
+        "without_history": 16,
+        "both_correct": 15,
+        "changed": 11,
+        "human_back_reached": 5,
+        "back_hit": 0,
+        "returns_suggested": 0
+      },
+      "later": {
+        "after_history": 81,
+        "without_history": 70,
+        "both_correct": 63,
+        "changed": 36,
+        "human_back_reached": 28,
+        "back_hit": 0,
+        "returns_suggested": 0
+      }
+    },
+    "UXA": {
+      "all": {
+        "after_history": 145,
+        "without_history": 205,
+        "both_correct": 107,
+        "changed": 254,
+        "human_back_reached": 57,
+        "back_hit": 0,
+        "returns_suggested": 0
+      },
+      "first_checkpoint": {
+        "after_history": 35,
+        "without_history": 41,
+        "both_correct": 22,
+        "changed": 50,
+        "human_back_reached": 8,
+        "back_hit": 0,
+        "returns_suggested": 0
+      },
+      "later": {
+        "after_history": 110,
+        "without_history": 164,
+        "both_correct": 85,
+        "changed": 204,
+        "human_back_reached": 49,
+        "back_hit": 0,
+        "returns_suggested": 0
+      }
+    },
+    "UXC": {
+      "all": {
+        "after_history": 102,
+        "without_history": 86,
+        "both_correct": 80,
+        "changed": 38,
+        "human_back_reached": 27,
+        "back_hit": 0,
+        "returns_suggested": 0
+      },
+      "first_checkpoint": {
+        "after_history": 23,
+        "without_history": 19,
+        "both_correct": 18,
+        "changed": 6,
+        "human_back_reached": 4,
+        "back_hit": 0,
+        "returns_suggested": 0
+      },
+      "later": {
+        "after_history": 79,
+        "without_history": 67,
+        "both_correct": 62,
+        "changed": 32,
+        "human_back_reached": 23,
+        "back_hit": 0,
+        "returns_suggested": 0
+      }
+    }
+  },
+  "changes_on_replayed_branches": {
+    "BASE": {
+      "replay": {
+        "retained_same": 197
+      },
+      "newly_correct": {
+        "variant": 25,
+        "description": 1
+      },
+      "newly_wrong": {
+        "variant": 7,
+        "choose": 1
+      },
+      "correct": {
+        "variant": 61,
+        "choose": 42,
+        "description": 1
+      },
+      "category_transitions": {
+        "choose-to-variant": 33,
+        "variant-to-choose": 10,
+        "search-to-choose": 1,
+        "search-to-variant": 1,
+        "choose-to-description": 2
+      }
+    },
+    "UXA": {
+      "replay": {
+        "retained_same": 204,
+        "unrepeated": 3,
+        "lost_from_failed_repeat": 2
+      },
+      "newly_correct": {
+        "choose": 17,
+        "variant": 14,
+        "description": 6,
+        "features": 1
+      },
+      "newly_wrong": {
+        "variant": 71,
+        "choose": 14,
+        "description": 4,
+        "features": 6,
+        "search": 1
+      },
+      "correct": {
+        "variant": 102,
+        "choose": 27,
+        "description": 14,
+        "features": 2
+      },
+      "category_transitions": {
+        "search-to-variant": 17,
+        "variant-to-choose": 57,
+        "variant-to-description": 30,
+        "search-to-description": 18,
+        "choose-to-features": 6,
+        "search-to-choose": 24,
+        "description-to-choose": 21,
+        "features-to-description": 18,
+        "choose-to-description": 42,
+        "features-to-choose": 6,
+        "variant-to-features": 4,
+        "description-to-features": 3,
+        "search-to-features": 3,
+        "description-to-reviews": 1,
+        "choose-to-variant": 3,
+        "variant-to-reviews": 1
+      }
+    },
+    "UXC": {
+      "replay": {
+        "retained_same": 181
+      },
+      "newly_correct": {
+        "variant": 22
+      },
+      "newly_wrong": {
+        "variant": 5,
+        "choose": 1
+      },
+      "correct": {
+        "variant": 68,
+        "choose": 34
+      },
+      "category_transitions": {
+        "variant-to-choose": 6,
+        "choose-to-variant": 32
+      }
+    }
+  },
+  "execution": {
+    "initial": {
+      "event": "pilot option parsing corrected and pilot excluded",
+      "n": 85
+    },
+    "main_early": {
+      "event": "initial 333 rows, inference service suspended manually to reduce GPU load",
+      "utc_started": "2026-12-28T07:28:06Z"
+    },
+    "runs": [
+      {
+        "name": "first",
+        "started": "2026-12-28T07:30:46Z",
+        "finished": "2026-12-28T07:50:36Z",
+        "appended": 627,
+        "seconds": 1190.12,
+        "resting_seconds": 753.3,
+        "max_sampled_gpu_temp_c": 82.47
+      },
+      {
+        "name": "second",
+        "started": "2026-12-28T07:50:45Z",
+        "finished": "2026-12-28T08:15:50Z",
+        "appended": 1377,
+        "seconds": 1504.52,
+        "resting_seconds": 935.4,
+        "max_sampled_gpu_temp_c": 82.44
+      },
+      {
+        "name": "diagnostic",
+        "started": "2026-12-28T08:16:36Z",
+        "finished": "2026-12-28T08:26:59Z",
+        "appended": 999,
+        "seconds": 623.11,
+        "resting_seconds": 377.8,
+        "max_sampled_gpu_temp_c": 82.25
+      },
+      {
+        "name": "remainder",
+        "started": "2026-12-28T08:27:09Z",
+        "finished": "2026-12-28T11:11:46Z",
+        "appended": 7098,
+        "seconds": 9877.08,
+        "resting_seconds": 6479.3,
+        "max_sampled_gpu_temp_c": 84.28
+      },
+      {
+        "name": "conditional continuation",
+        "started": "2026-12-28T11:12:11Z",
+        "finished": "2026-12-28T12:23:44Z",
+        "appended": 924,
+        "seconds": 4293.66,
+        "resting_seconds": 3118.7,
+        "max_sampled_gpu_temp_c": 83.97
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+# Virtual environments
+.venv/
+venv/
+.runtime/
+env/
+
+# Python caches and build metadata
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime runs, local databases, caches and evidence bundles
+runs/
+.cache/
+*.sqlite
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+*.db
+*.log
+
+# Browser profiles / temp downloads
+browser-profile/
+playwright-report/
+
+# Editors and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

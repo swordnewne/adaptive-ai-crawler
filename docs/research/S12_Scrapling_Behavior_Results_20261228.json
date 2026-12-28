@@ -1,0 +1,2883 @@
+{
+  "title": "S12 behavioral QA report — default browser clients on invited diagnostic tasks",
+  "revision": "1.3",
+  "local_date": "2026-12-28",
+  "timebase": "UTC start of each browser attempt",
+  "prior": {
+    "path": "S12_Scrapling_Public_Diagnostics_20261228.json",
+    "sha256": "73B4D4E6FB0017F640F7F330363D7A944DC5FD2FC01D90BE4ED2DC6C2420134C",
+    "included_in_current_counts": false
+  },
+  "environment": {
+    "os": "Windows 11",
+    "python": "3.12.9",
+    "node": "24.16.0",
+    "chrome": "159.0.8154.113",
+    "headless": true,
+    "client": {
+      "SF": "Scrapling 0.5.4 StealthyFetcher.fetch, Patchright 1.64.4",
+      "PW": "Playwright Python 1.64.1 (replication pin)",
+      "PP": "Puppeteer Core 26.3.0",
+      "SE": "Selenium 4.55.0, ChromeDriver 159.0.8154.112",
+      "ST": "Stagehand 4.5.0 local browser, deterministic page actions only"
+    },
+    "browser_version_note": "All used the same installed Chrome. PW, SF, PP, SE provided the full version. For ST, the installed executable version and the in-page major version were checked.",
+    "profile": "fresh per launch",
+    "external_model": false,
+    "live_accounts": false,
+    "challenge_handling": false,
+    "network": "existing Windows connection, no proxy reconfiguration or exit-identity verification",
+    "controls": "Same tasks, default client actions. No custom behavior simulation. Native event sequences and default viewports are not identical across engines."
+  },
+  "sources": {
+    "db": "https://deviceandbrowserinfo.com/are_you_a_bot",
+    "form": "https://deviceandbrowserinfo.com/are_you_a_bot_interactions",
+    "motor": "https://motorprint.brainfish.ai/",
+    "pixel": "https://pixelscan.dev/bot",
+    "lab": "local in-memory loopback control, no page data connections"
+  },
+  "asset_integrity": {
+    "scrapling_wheel_sha256": "ac0dff81167ad7e901ea7f46dabf47e73103ad6dbf6c6c45c067206ed76a6c1d",
+    "selenium_wheel_sha256": "3fe8cd8ecf5412335ae3947d01f8dd304a1697871af2f09d0387ea614deb1844",
+    "driver_zip_sha256": "5fdd353de54a18eb904c0c5df5d98184e7db6725cc95bbfd1848cb2e6bf8c269",
+    "local_modules": [
+      {
+        "id": "@fingerprintjs/botd@2.0.0",
+        "integrity": "sha512-yhuz23NKEcBDTHmGz/ULrXlGnbHenO+xZmVwuBkuqHUkqvaZ5TAA0kAgcRy4Wyo5dIBdkIf57UXX8/c9UlMLJg=="
+      },
+      {
+        "id": "@brainfish-ai/motorprint@0.1.1",
+        "git": "9eb46bbbd82af4ed459fa7ddd37f1d01077c9f96",
+        "integrity": "sha512-M0j6lr+BK3et8EmCrC76XRtZkebe7Iv7MmVs122E58PKAKxnFxBt+HZwQNDPUsyiNreY3wjhMZJoNt7VYMTD6g=="
+      },
+      {
+        "id": "bot-signal@2.0.50",
+        "git": "ab2b6291b4234e02680690e86549f1d24600442d",
+        "integrity": "sha512-W/LmTlODmoqFSfVTFPrLd+lq6sPCbuDbl0i9Ms5EZ5MGdUCDfky76heYC45xNklApcS8aA+SDQNqAh9qAoPaiA=="
+      }
+    ]
+  },
+  "notes": [
+    "Public session counts include every browser attempt, including failed clicks and qualification. Site documentation, robots checks and package downloads are not browser sessions. Attempts without an in-page outcome remain in the ledger.",
+    "Group fields were compiled from the public explanatory text. Results are aggregated before export. Labels refer only to the specific test page. No raw fingerprints, test input values, user identifiers or network bodies are included.",
+    "Primary data plus separately marked layout checks and Stagehand fixed actions form the five-client table. D1/D2 are static controls. F1-F4 and M1-M4 are intended order-balanced rounds. A failed click stopped the remaining default Selenium form runs; these 3 unattempted cells are not failures or data.",
+    "SE layout test and ST are follow-up cohorts. Public primary tasks for each host ran serially. During the supplemental runs, jobs from separate client families partly overlapped. Selenium was measured separately with a larger window after click interception. No blind click or page modification.",
+    "C1-C4 are a separate follow-up after a single discordant Stagehand behavioral flag. They are not pooled silently with the main table. Bot label and behavior summary remain distinct.",
+    "Lab I = idle control; A = standard task. A null motor reading means no valid activity window. signal_legit is the bot-signal API output, not verified human presence. No human negative controls.",
+    "Warnings for auxiliary network requests are logged when the driver provided those hooks, primarily PW/SF. Absence of a warning does not imply full backend coverage. Browser performance is not measured.",
+    "The C wave was followed by two pairs of additional controls (PW/PP on the same form, Z) and an independent late retest of the motor task (SF/PW, K). They are reported separately. Starts are in UTC. Differences between periods have no established cause.",
+    "Stagehand fixed browser actions did not call any LLM. A local startup test initially timed out and was rerun with explicit test lifecycle shutdown before the public samples. Local startup probes are not browser visits to public labs.",
+    "The five qualification entries are one SF short Motorprint exercise with insufficient windows, one SF static and one SF form diagnostic, a PW full Motorprint qualification and a PW PixelScan general screening. Results are not counted toward primary or late figures.",
+    "Frameworks do not generate identical native events or use identical default viewport sizes. This experiment did not emulate human motion or retry blocked business pages. No data from ordinary people were used. Comparisons are not production benchmarks."
+  ],
+  "readback_definitions": {
+    "document_http": "Main-document status from the client or the navigation timing entry, not all subrequests.",
+    "valid": "Receipt has sufficient evidence under the test's criteria, independent of membership in a comparison cohort.",
+    "analysis": "primary plus supplemental_layout and supplemental_fixed_actions are used in the first table. The rest are qualified separately.",
+    "summary": "Counts of booleans, not independent votes or weights. Behavior is the single public aggregate as reported. Shared fields were matched between the two public descriptions, not inferred from a verdict.",
+    "at_expected_location": "Checked URL after the task or before reading the local fixture. Null if an exception prevented verification.",
+    "signal_legit": "The browser-only module's own Boolean, not a human-ground-truth label.",
+    "motor": "Online score is read from the public gauge. The local package produces a separate Boolean after actual input. No valid sample means null.",
+    "tag": "Tag is scoped by test source, client and cohort. UTC timestamps are not unique identifiers."
+  },
+  "summary": {
+    "total": 89,
+    "by_client": {
+      "SF": 27,
+      "PW": 24,
+      "PP": 12,
+      "SE": 12,
+      "ST": 14
+    },
+    "by_source": {
+      "motor": 26,
+      "db": 11,
+      "form": 35,
+      "pixel": 1,
+      "lab": 16
+    },
+    "by_role": {
+      "qualification": 5,
+      "primary": 36,
+      "missing_outcome": 2,
+      "control": 16,
+      "supplemental_fixed_actions": 10,
+      "supplemental_layout": 4,
+      "paired_follow_up": 8,
+      "later_motor_check": 4,
+      "later_comparators": 4
+    },
+    "public_sessions": 73,
+    "public_document_200": 73,
+    "results": {
+      "SF": {
+        "static": {
+          "n": 2,
+          "visible_Bot": 0,
+          "shared_positives": [
+            0,
+            0
+          ],
+          "behavior_positive": 0,
+          "behavior_observed": 0
+        },
+        "form": {
+          "n": 4,
+          "visible_Bot": 4,
+          "shared_positives": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "behavior_positive": 4,
+          "behavior_observed": 4
+        },
+        "motor": {
+          "n": 4,
+          "automated": 4,
+          "final_scores": [
+            0.8,
+            0.49,
+            0.94,
+            0.97
+          ]
+        },
+        "follow_up": {
+          "n": 4,
+          "visible_Bot": 0,
+          "shared_positives": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "behavior_positive": 0,
+          "behavior_observed": 4
+        },
+        "later_comparators": {
+          "n": 0,
+          "visible_Bot": 0,
+          "shared_positives": [],
+          "behavior_positive": 0,
+          "behavior_observed": 0
+        },
+        "later_motor": {
+          "n": 2,
+          "automated": 2
+        },
+        "same_page_control": {
+          "idle": {
+            "n": 4,
+            "botd_before": 0,
+            "botd_after": 0,
+            "motor_positive": 0,
+            "motor_readable": 0,
+            "signal_positive": 0
+          },
+          "standard_task": {
+            "n": 4,
+            "botd_before": 0,
+            "botd_after": 0,
+            "motor_positive": 4,
+            "motor_readable": 4,
+            "signal_positive": 0
+          }
+        }
+      },
+      "PW": {
+        "static": {
+          "n": 2,
+          "visible_Bot": 2,
+          "shared_positives": [
+            6,
+            5
+          ],
+          "behavior_positive": 0,
+          "behavior_observed": 0
+        },
+        "form": {
+          "n": 4,
+          "visible_Bot": 4,
+          "shared_positives": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "behavior_positive": 4,
+          "behavior_observed": 4
+        },
+        "motor": {
+          "n": 4,
+          "automated": 4,
+          "final_scores": [
+            0.98,
+            0.59,
+            0.86,
+            0.87
+          ]
+        },
+        "follow_up": {
+          "n": 0,
+          "visible_Bot": 0,
+          "shared_positives": [],
+          "behavior_positive": 0,
+          "behavior_observed": 0
+        },
+        "later_comparators": {
+          "n": 2,
+          "visible_Bot": 2,
+          "shared_positives": [
+            6,
+            6
+          ],
+          "behavior_positive": 0,
+          "behavior_observed": 2
+        },
+        "later_motor": {
+          "n": 2,
+          "automated": 2
+        },
+        "same_page_control": {
+          "idle": {
+            "n": 4,
+            "botd_before": 4,
+            "botd_after": 4,
+            "motor_positive": 0,
+            "motor_readable": 0,
+            "signal_positive": 0
+          },
+          "standard_task": {
+            "n": 4,
+            "botd_before": 4,
+            "botd_after": 4,
+            "motor_positive": 4,
+            "motor_readable": 4,
+            "signal_positive": 0
+          }
+        }
+      },
+      "PP": {
+        "static": {
+          "n": 2,
+          "visible_Bot": 2,
+          "shared_positives": [
+            5,
+            6
+          ],
+          "behavior_positive": 0,
+          "behavior_observed": 0
+        },
+        "form": {
+          "n": 4,
+          "visible_Bot": 4,
+          "shared_positives": [
+            6,
+            5,
+            6,
+            6
+          ],
+          "behavior_positive": 4,
+          "behavior_observed": 4
+        },
+        "motor": {
+          "n": 4,
+          "automated": 4,
+          "final_scores": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "follow_up": {
+          "n": 0,
+          "visible_Bot": 0,
+          "shared_positives": [],
+          "behavior_positive": 0,
+          "behavior_observed": 0
+        },
+        "later_comparators": {
+          "n": 2,
+          "visible_Bot": 2,
+          "shared_positives": [
+            6,
+            6
+          ],
+          "behavior_positive": 2,
+          "behavior_observed": 2
+        },
+        "later_motor": {
+          "n": 0,
+          "automated": 0
+        }
+      },
+      "SE": {
+        "static": {
+          "n": 2,
+          "visible_Bot": 2,
+          "shared_positives": [
+            6,
+            6
+          ],
+          "behavior_positive": 0,
+          "behavior_observed": 0
+        },
+        "form": {
+          "n": 4,
+          "visible_Bot": 4,
+          "shared_positives": [
+            6,
+            6,
+            6,
+            6
+          ],
+          "behavior_positive": 4,
+          "behavior_observed": 4
+        },
+        "motor": {
+          "n": 4,
+          "automated": 4,
+          "final_scores": [
+            0.88,
+            0.52,
+            0.7,
+            0.54
+          ]
+        },
+        "follow_up": {
+          "n": 0,
+          "visible_Bot": 0,
+          "shared_positives": [],
+          "behavior_positive": 0,
+          "behavior_observed": 0
+        },
+        "later_comparators": {
+          "n": 0,
+          "visible_Bot": 0,
+          "shared_positives": [],
+          "behavior_positive": 0,
+          "behavior_observed": 0
+        },
+        "later_motor": {
+          "n": 0,
+          "automated": 0
+        }
+      },
+      "ST": {
+        "static": {
+          "n": 2,
+          "visible_Bot": 2,
+          "shared_positives": [
+            3,
+            3
+          ],
+          "behavior_positive": 0,
+          "behavior_observed": 0
+        },
+        "form": {
+          "n": 4,
+          "visible_Bot": 4,
+          "shared_positives": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "behavior_positive": 3,
+          "behavior_observed": 4
+        },
+        "motor": {
+          "n": 4,
+          "automated": 4,
+          "final_scores": [
+            0.96,
+            0.86,
+            0.87,
+            0.86
+          ]
+        },
+        "follow_up": {
+          "n": 4,
+          "visible_Bot": 4,
+          "shared_positives": [
+            3,
+            3,
+            3,
+            3
+          ],
+          "behavior_positive": 0,
+          "behavior_observed": 4
+        },
+        "later_comparators": {
+          "n": 0,
+          "visible_Bot": 0,
+          "shared_positives": [],
+          "behavior_positive": 0,
+          "behavior_observed": 0
+        },
+        "later_motor": {
+          "n": 0,
+          "automated": 0
+        }
+      }
+    }
+  },
+  "attempts": [
+    {
+      "utc": "2026-12-28T05:30:39Z",
+      "phase": "pilot",
+      "tag": "qual_SF",
+      "source": "motor",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 0,
+      "final": {
+        "score": 0.8,
+        "verdict": "Gathering signal",
+        "windows": 1
+      },
+      "label": "Gathering signal",
+      "valid": false,
+      "analysis": "qualification"
+    },
+    {
+      "utc": "2026-12-28T05:30:53Z",
+      "phase": "pilot",
+      "tag": "qual_SF",
+      "source": "db",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_FAILED": 1
+      },
+      "label": "Human",
+      "summary": {
+        "bot": false,
+        "shared_fields": 22,
+        "shared_positive": 0,
+        "added_fields": 0,
+        "added_positive": 0,
+        "behavior": null,
+        "other_boolean_fields": 0,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "qualification"
+    },
+    {
+      "utc": "2026-12-28T05:31:14Z",
+      "phase": "pilot",
+      "tag": "qual_SF",
+      "source": "form",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_FAILED": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 0,
+        "added_fields": 3,
+        "added_positive": 1,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "qualification"
+    },
+    {
+      "utc": "2026-12-28T05:32:29Z",
+      "phase": "pilot",
+      "tag": "pre_2",
+      "source": "motor",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.61,
+        "verdict": "Looks automated",
+        "windows": 6
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "qualification"
+    },
+    {
+      "utc": "2026-12-28T05:32:50Z",
+      "phase": "pilot",
+      "tag": "pre_2",
+      "source": "pixel",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_CONNECTION_CLOSED": 1
+      },
+      "label": "screening only",
+      "valid": false,
+      "note": "General automation page. No independent behavioral decision entered in the study.",
+      "analysis": "qualification"
+    },
+    {
+      "utc": "2026-12-28T05:36:15Z",
+      "phase": "main",
+      "tag": "D1",
+      "source": "db",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      },
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 0,
+        "added_positive": 0,
+        "behavior": null,
+        "other_boolean_fields": 0,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:36:15Z",
+      "phase": "main",
+      "tag": "M1",
+      "source": "motor",
+      "client": "PP",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 1,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:36:32Z",
+      "phase": "main",
+      "tag": "D1",
+      "source": "db",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_FAILED": 1
+      },
+      "label": "Human",
+      "summary": {
+        "bot": false,
+        "shared_fields": 22,
+        "shared_positive": 0,
+        "added_fields": 0,
+        "added_positive": 0,
+        "behavior": null,
+        "other_boolean_fields": 0,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:36:38Z",
+      "phase": "main",
+      "tag": "M1",
+      "source": "motor",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.98,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:36:50Z",
+      "phase": "main",
+      "tag": "D1",
+      "source": "db",
+      "client": "PP",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 5,
+        "added_fields": 0,
+        "added_positive": 0,
+        "behavior": null,
+        "other_boolean_fields": 0,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:37:01Z",
+      "phase": "main",
+      "tag": "M1",
+      "source": "motor",
+      "client": "SE",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.88,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:37:10Z",
+      "phase": "main",
+      "tag": "D1",
+      "source": "db",
+      "client": "SE",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 0,
+        "added_positive": 0,
+        "behavior": null,
+        "other_boolean_fields": 0,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:37:26Z",
+      "phase": "main",
+      "tag": "M1",
+      "source": "motor",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.8,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:37:33Z",
+      "phase": "main",
+      "tag": "F1",
+      "source": "form",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_FAILED": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 0,
+        "added_fields": 3,
+        "added_positive": 1,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:37:48Z",
+      "phase": "main",
+      "tag": "M2",
+      "source": "motor",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.59,
+        "verdict": "Looks automated",
+        "windows": 6
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:37:59Z",
+      "phase": "main",
+      "tag": "F1",
+      "source": "form",
+      "client": "SE",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": null,
+      "error": "ElementClickInterceptedException",
+      "inputs_valid": true,
+      "demo_action_completed": false,
+      "label": null,
+      "valid": false,
+      "analysis": "missing_outcome"
+    },
+    {
+      "utc": "2026-12-28T05:38:11Z",
+      "phase": "main",
+      "tag": "M2",
+      "source": "motor",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.49,
+        "verdict": "Looks automated",
+        "windows": 6
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:38:17Z",
+      "phase": "main",
+      "tag": "F1",
+      "source": "form",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 1,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:38:34Z",
+      "phase": "main",
+      "tag": "M2",
+      "source": "motor",
+      "client": "PP",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 1,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:38:40Z",
+      "phase": "main",
+      "tag": "F1",
+      "source": "form",
+      "client": "PP",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 2,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:38:58Z",
+      "phase": "main",
+      "tag": "M2",
+      "source": "motor",
+      "client": "SE",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.52,
+        "verdict": "Looks automated",
+        "windows": 8
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:39:04Z",
+      "phase": "main",
+      "tag": "F2",
+      "source": "form",
+      "client": "PP",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 5,
+        "added_fields": 3,
+        "added_positive": 2,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:39:23Z",
+      "phase": "main",
+      "tag": "M3",
+      "source": "motor",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.94,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:39:28Z",
+      "phase": "main",
+      "tag": "F2",
+      "source": "form",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_FAILED": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 0,
+        "added_fields": 3,
+        "added_positive": 1,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:39:45Z",
+      "phase": "main",
+      "tag": "M3",
+      "source": "motor",
+      "client": "SE",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.7,
+        "verdict": "Looks automated",
+        "windows": 6
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:39:55Z",
+      "phase": "main",
+      "tag": "F2",
+      "source": "form",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 1,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:40:10Z",
+      "phase": "main",
+      "tag": "M3",
+      "source": "motor",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.86,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:40:20Z",
+      "phase": "main",
+      "tag": "F3",
+      "source": "form",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 1,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:40:33Z",
+      "phase": "main",
+      "tag": "M3",
+      "source": "motor",
+      "client": "PP",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 1,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:40:45Z",
+      "phase": "main",
+      "tag": "F3",
+      "source": "form",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_FAILED": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 0,
+        "added_fields": 3,
+        "added_positive": 1,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:40:56Z",
+      "phase": "main",
+      "tag": "M4",
+      "source": "motor",
+      "client": "SE",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.54,
+        "verdict": "Looks automated",
+        "windows": 6
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:41:12Z",
+      "phase": "main",
+      "tag": "F3",
+      "source": "form",
+      "client": "PP",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 2,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:41:22Z",
+      "phase": "main",
+      "tag": "M4",
+      "source": "motor",
+      "client": "PP",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 1,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:41:37Z",
+      "phase": "main",
+      "tag": "F4",
+      "source": "form",
+      "client": "PP",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 2,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:41:44Z",
+      "phase": "main",
+      "tag": "M4",
+      "source": "motor",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.97,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:42:01Z",
+      "phase": "main",
+      "tag": "F4",
+      "source": "form",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 1,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:42:06Z",
+      "phase": "main",
+      "tag": "M4",
+      "source": "motor",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.87,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:42:24Z",
+      "phase": "main",
+      "tag": "F4",
+      "source": "form",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_FAILED": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 0,
+        "added_fields": 3,
+        "added_positive": 1,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:42:34Z",
+      "phase": "local",
+      "tag": "L1I",
+      "source": "lab",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "idle",
+      "stage_ok": 0,
+      "botd_pre": true,
+      "botd_post": true,
+      "motor": null,
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": false,
+      "no_input_confirmed": true,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:42:34Z",
+      "phase": "local",
+      "tag": "L1A",
+      "source": "lab",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "standard_task",
+      "stage_ok": 4,
+      "botd_pre": false,
+      "botd_post": false,
+      "motor": {
+        "windows": 6,
+        "bot": true,
+        "score": 0.403
+      },
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": true,
+      "no_input_confirmed": false,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:42:50Z",
+      "phase": "main",
+      "tag": "D2",
+      "source": "db",
+      "client": "SE",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 0,
+        "added_positive": 0,
+        "behavior": null,
+        "other_boolean_fields": 0,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:42:52Z",
+      "phase": "local",
+      "tag": "L1A",
+      "source": "lab",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "standard_task",
+      "stage_ok": 4,
+      "botd_pre": true,
+      "botd_post": true,
+      "motor": {
+        "windows": 4,
+        "bot": true,
+        "score": 0.934
+      },
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": true,
+      "no_input_confirmed": false,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:42:52Z",
+      "phase": "local",
+      "tag": "L1I",
+      "source": "lab",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "idle",
+      "stage_ok": 0,
+      "botd_pre": false,
+      "botd_post": false,
+      "motor": null,
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": false,
+      "no_input_confirmed": true,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:43:09Z",
+      "phase": "local",
+      "tag": "L2A",
+      "source": "lab",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "standard_task",
+      "stage_ok": 4,
+      "botd_pre": true,
+      "botd_post": true,
+      "motor": {
+        "windows": 8,
+        "bot": true,
+        "score": 0.636
+      },
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": true,
+      "no_input_confirmed": false,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:43:09Z",
+      "phase": "local",
+      "tag": "L2I",
+      "source": "lab",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "idle",
+      "stage_ok": 0,
+      "botd_pre": false,
+      "botd_post": false,
+      "motor": null,
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": false,
+      "no_input_confirmed": true,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:43:14Z",
+      "phase": "main",
+      "tag": "D2",
+      "source": "db",
+      "client": "PP",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 0,
+        "added_positive": 0,
+        "behavior": null,
+        "other_boolean_fields": 0,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:43:26Z",
+      "phase": "local",
+      "tag": "L2I",
+      "source": "lab",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "idle",
+      "stage_ok": 0,
+      "botd_pre": true,
+      "botd_post": true,
+      "motor": null,
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": false,
+      "no_input_confirmed": true,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:43:26Z",
+      "phase": "local",
+      "tag": "L2A",
+      "source": "lab",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "standard_task",
+      "stage_ok": 4,
+      "botd_pre": false,
+      "botd_post": false,
+      "motor": {
+        "windows": 4,
+        "bot": true,
+        "score": 0.919
+      },
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": true,
+      "no_input_confirmed": false,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:43:34Z",
+      "phase": "main",
+      "tag": "D2",
+      "source": "db",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_FAILED": 1
+      },
+      "label": "Human",
+      "summary": {
+        "bot": false,
+        "shared_fields": 22,
+        "shared_positive": 0,
+        "added_fields": 0,
+        "added_positive": 0,
+        "behavior": null,
+        "other_boolean_fields": 0,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:43:44Z",
+      "phase": "local",
+      "tag": "L3I",
+      "source": "lab",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "idle",
+      "stage_ok": 0,
+      "botd_pre": true,
+      "botd_post": true,
+      "motor": null,
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": false,
+      "no_input_confirmed": true,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:43:44Z",
+      "phase": "local",
+      "tag": "L3A",
+      "source": "lab",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "standard_task",
+      "stage_ok": 4,
+      "botd_pre": false,
+      "botd_post": false,
+      "motor": {
+        "windows": 4,
+        "bot": true,
+        "score": 0.778
+      },
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": true,
+      "no_input_confirmed": false,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:43:51Z",
+      "phase": "main",
+      "tag": "D2",
+      "source": "db",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      },
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 5,
+        "added_fields": 0,
+        "added_positive": 0,
+        "behavior": null,
+        "other_boolean_fields": 0,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "primary"
+    },
+    {
+      "utc": "2026-12-28T05:44:01Z",
+      "phase": "local",
+      "tag": "L3A",
+      "source": "lab",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "standard_task",
+      "stage_ok": 4,
+      "botd_pre": true,
+      "botd_post": true,
+      "motor": {
+        "windows": 6,
+        "bot": true,
+        "score": 0.656
+      },
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": true,
+      "no_input_confirmed": false,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:44:02Z",
+      "phase": "local",
+      "tag": "L3I",
+      "source": "lab",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "idle",
+      "stage_ok": 0,
+      "botd_pre": false,
+      "botd_post": false,
+      "motor": null,
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": false,
+      "no_input_confirmed": true,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:44:19Z",
+      "phase": "local",
+      "tag": "L4A",
+      "source": "lab",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "standard_task",
+      "stage_ok": 4,
+      "botd_pre": true,
+      "botd_post": true,
+      "motor": {
+        "windows": 4,
+        "bot": true,
+        "score": 0.802
+      },
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": true,
+      "no_input_confirmed": false,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:44:19Z",
+      "phase": "local",
+      "tag": "L4I",
+      "source": "lab",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "idle",
+      "stage_ok": 0,
+      "botd_pre": false,
+      "botd_post": false,
+      "motor": null,
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": false,
+      "no_input_confirmed": true,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:44:36Z",
+      "phase": "local",
+      "tag": "L4I",
+      "source": "lab",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "idle",
+      "stage_ok": 0,
+      "botd_pre": true,
+      "botd_post": true,
+      "motor": null,
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": false,
+      "no_input_confirmed": true,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:44:37Z",
+      "phase": "local",
+      "tag": "L4A",
+      "source": "lab",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "arm": "standard_task",
+      "stage_ok": 4,
+      "botd_pre": false,
+      "botd_post": false,
+      "motor": {
+        "windows": 4,
+        "bot": true,
+        "score": 0.794
+      },
+      "signal_legit": true,
+      "signal_score": 0,
+      "actions_confirmed": true,
+      "no_input_confirmed": false,
+      "valid": true,
+      "analysis": "control"
+    },
+    {
+      "utc": "2026-12-28T05:45:25Z",
+      "phase": "stagehand",
+      "tag": "T-M1",
+      "source": "motor",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.96,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "supplemental_fixed_actions"
+    },
+    {
+      "utc": "2026-12-28T05:45:48Z",
+      "phase": "stagehand",
+      "tag": "T-M2",
+      "source": "motor",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.86,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "supplemental_fixed_actions"
+    },
+    {
+      "utc": "2026-12-28T05:46:12Z",
+      "phase": "stagehand",
+      "tag": "T-M3",
+      "source": "motor",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.87,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "supplemental_fixed_actions"
+    },
+    {
+      "utc": "2026-12-28T05:46:28Z",
+      "phase": "layout_check",
+      "tag": "QA-default",
+      "source": "form",
+      "client": "SE",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": null,
+      "error": "ElementClickInterceptedException",
+      "inputs_valid": true,
+      "demo_action_completed": false,
+      "label": null,
+      "layout_before_action": {
+        "center_in_view": false,
+        "center_unobscured": null,
+        "fixed_ui_above": false,
+        "size": [
+          762,
+          428
+        ]
+      },
+      "layout_after_error": {
+        "center_in_view": false,
+        "center_unobscured": null,
+        "fixed_ui_above": false,
+        "size": [
+          762,
+          428
+        ]
+      },
+      "valid": false,
+      "analysis": "missing_outcome"
+    },
+    {
+      "utc": "2026-12-28T05:46:34Z",
+      "phase": "stagehand",
+      "tag": "T-M4",
+      "source": "motor",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.86,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "supplemental_fixed_actions"
+    },
+    {
+      "utc": "2026-12-28T05:46:53Z",
+      "phase": "layout_check",
+      "tag": "W1",
+      "source": "form",
+      "client": "SE",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 2,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "layout_before_action": {
+        "center_in_view": true,
+        "center_unobscured": true,
+        "fixed_ui_above": false,
+        "size": [
+          1902,
+          928
+        ]
+      },
+      "valid": true,
+      "analysis": "supplemental_layout"
+    },
+    {
+      "utc": "2026-12-28T05:46:57Z",
+      "phase": "stagehand",
+      "tag": "T-D1",
+      "source": "db",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 3,
+        "added_fields": 0,
+        "added_positive": 0,
+        "behavior": null,
+        "other_boolean_fields": 0,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "supplemental_fixed_actions"
+    },
+    {
+      "utc": "2026-12-28T05:47:26Z",
+      "phase": "stagehand",
+      "tag": "T-F1",
+      "source": "form",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 3,
+        "added_fields": 3,
+        "added_positive": 1,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "supplemental_fixed_actions"
+    },
+    {
+      "utc": "2026-12-28T05:47:28Z",
+      "phase": "layout_check",
+      "tag": "W2",
+      "source": "form",
+      "client": "SE",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 2,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "layout_before_action": {
+        "center_in_view": true,
+        "center_unobscured": true,
+        "fixed_ui_above": false,
+        "size": [
+          1902,
+          928
+        ]
+      },
+      "valid": true,
+      "analysis": "supplemental_layout"
+    },
+    {
+      "utc": "2026-12-28T05:47:55Z",
+      "phase": "stagehand",
+      "tag": "T-F2",
+      "source": "form",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 3,
+        "added_fields": 3,
+        "added_positive": 1,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "supplemental_fixed_actions"
+    },
+    {
+      "utc": "2026-12-28T05:47:59Z",
+      "phase": "layout_check",
+      "tag": "W3",
+      "source": "form",
+      "client": "SE",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 2,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "layout_before_action": {
+        "center_in_view": true,
+        "center_unobscured": true,
+        "fixed_ui_above": false,
+        "size": [
+          1902,
+          928
+        ]
+      },
+      "valid": true,
+      "analysis": "supplemental_layout"
+    },
+    {
+      "utc": "2026-12-28T05:48:27Z",
+      "phase": "stagehand",
+      "tag": "T-F3",
+      "source": "form",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 3,
+        "added_fields": 3,
+        "added_positive": 1,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "supplemental_fixed_actions"
+    },
+    {
+      "utc": "2026-12-28T05:48:33Z",
+      "phase": "layout_check",
+      "tag": "W4",
+      "source": "form",
+      "client": "SE",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 2,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "layout_before_action": {
+        "center_in_view": true,
+        "center_unobscured": true,
+        "fixed_ui_above": false,
+        "size": [
+          1902,
+          928
+        ]
+      },
+      "valid": true,
+      "analysis": "supplemental_layout"
+    },
+    {
+      "utc": "2026-12-28T05:48:58Z",
+      "phase": "stagehand",
+      "tag": "T-F4",
+      "source": "form",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 3,
+        "added_fields": 3,
+        "added_positive": 0,
+        "behavior": false,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "supplemental_fixed_actions"
+    },
+    {
+      "utc": "2026-12-28T05:49:27Z",
+      "phase": "stagehand",
+      "tag": "T-D2",
+      "source": "db",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 3,
+        "added_fields": 0,
+        "added_positive": 0,
+        "behavior": null,
+        "other_boolean_fields": 0,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "supplemental_fixed_actions"
+    },
+    {
+      "utc": "2026-12-28T05:51:19Z",
+      "phase": "replication",
+      "tag": "C1",
+      "source": "form",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 3,
+        "added_fields": 3,
+        "added_positive": 0,
+        "behavior": false,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "paired_follow_up"
+    },
+    {
+      "utc": "2026-12-28T05:51:47Z",
+      "phase": "replication",
+      "tag": "C1",
+      "source": "form",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_FAILED": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Human",
+      "summary": {
+        "bot": false,
+        "shared_fields": 22,
+        "shared_positive": 0,
+        "added_fields": 3,
+        "added_positive": 0,
+        "behavior": false,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "paired_follow_up"
+    },
+    {
+      "utc": "2026-12-28T05:52:12Z",
+      "phase": "replication",
+      "tag": "C2",
+      "source": "form",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_FAILED": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Human",
+      "summary": {
+        "bot": false,
+        "shared_fields": 22,
+        "shared_positive": 0,
+        "added_fields": 3,
+        "added_positive": 0,
+        "behavior": false,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "paired_follow_up"
+    },
+    {
+      "utc": "2026-12-28T05:52:38Z",
+      "phase": "replication",
+      "tag": "C2",
+      "source": "form",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 3,
+        "added_fields": 3,
+        "added_positive": 0,
+        "behavior": false,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "paired_follow_up"
+    },
+    {
+      "utc": "2026-12-28T05:53:13Z",
+      "phase": "replication",
+      "tag": "C3",
+      "source": "form",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_FAILED": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Human",
+      "summary": {
+        "bot": false,
+        "shared_fields": 22,
+        "shared_positive": 0,
+        "added_fields": 3,
+        "added_positive": 0,
+        "behavior": false,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "paired_follow_up"
+    },
+    {
+      "utc": "2026-12-28T05:53:42Z",
+      "phase": "replication",
+      "tag": "C3",
+      "source": "form",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 3,
+        "added_fields": 3,
+        "added_positive": 0,
+        "behavior": false,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "paired_follow_up"
+    },
+    {
+      "utc": "2026-12-28T05:54:12Z",
+      "phase": "replication",
+      "tag": "C4",
+      "source": "form",
+      "client": "ST",
+      "document_http": 200,
+      "readback": "major 159",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 3,
+        "added_fields": 3,
+        "added_positive": 0,
+        "behavior": false,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "paired_follow_up"
+    },
+    {
+      "utc": "2026-12-28T05:54:27Z",
+      "phase": "motor_late",
+      "tag": "K1",
+      "source": "motor",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.91,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "later_motor_check"
+    },
+    {
+      "utc": "2026-12-28T05:54:38Z",
+      "phase": "replication",
+      "tag": "C4",
+      "source": "form",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_FAILED": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Human",
+      "summary": {
+        "bot": false,
+        "shared_fields": 22,
+        "shared_positive": 0,
+        "added_fields": 3,
+        "added_positive": 0,
+        "behavior": false,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "paired_follow_up"
+    },
+    {
+      "utc": "2026-12-28T05:54:51Z",
+      "phase": "motor_late",
+      "tag": "K1",
+      "source": "motor",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.29,
+        "verdict": "Looks automated",
+        "windows": 8
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "later_motor_check"
+    },
+    {
+      "utc": "2026-12-28T05:55:14Z",
+      "phase": "motor_late",
+      "tag": "K2",
+      "source": "motor",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.86,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "later_motor_check"
+    },
+    {
+      "utc": "2026-12-28T05:55:22Z",
+      "phase": "control_late",
+      "tag": "Z1",
+      "source": "form",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 0,
+        "behavior": false,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "later_comparators"
+    },
+    {
+      "utc": "2026-12-28T05:55:39Z",
+      "phase": "motor_late",
+      "tag": "K2",
+      "source": "motor",
+      "client": "SF",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "before": {
+        "score": null,
+        "verdict": "Waiting for input",
+        "windows": 0
+      },
+      "stages_verified": 4,
+      "final": {
+        "score": 0.79,
+        "verdict": "Looks automated",
+        "windows": 4
+      },
+      "label": "Looks automated",
+      "valid": true,
+      "analysis": "later_motor_check"
+    },
+    {
+      "utc": "2026-12-28T05:55:46Z",
+      "phase": "control_late",
+      "tag": "Z1",
+      "source": "form",
+      "client": "PP",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 2,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "later_comparators"
+    },
+    {
+      "utc": "2026-12-28T05:56:13Z",
+      "phase": "control_late",
+      "tag": "Z2",
+      "source": "form",
+      "client": "PP",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 2,
+        "behavior": true,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "later_comparators"
+    },
+    {
+      "utc": "2026-12-28T05:56:42Z",
+      "phase": "control_late",
+      "tag": "Z2",
+      "source": "form",
+      "client": "PW",
+      "document_http": 200,
+      "readback": "159.0.8154.113",
+      "observed": true,
+      "at_expected_location": true,
+      "auxiliary_events": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      },
+      "inputs_valid": true,
+      "demo_action_completed": true,
+      "label": "Bot",
+      "summary": {
+        "bot": true,
+        "shared_fields": 22,
+        "shared_positive": 6,
+        "added_fields": 3,
+        "added_positive": 0,
+        "behavior": false,
+        "other_boolean_fields": 1,
+        "other_positive": 0,
+        "duplicate_keys": 0,
+        "report_count": 1
+      },
+      "agreement": true,
+      "valid": true,
+      "analysis": "later_comparators"
+    }
+  ]
+}

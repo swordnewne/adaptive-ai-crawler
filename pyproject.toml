@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-ai-crawler"
+version = "0.1.0a0"
+description = "Adaptive AI web crawler framework with Scrapling/Playwright multi-engine execution and business-result verification."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "swordnewne" }]
+keywords = ["ai-crawler", "adaptive-crawler", "web-scraping", "scrapling", "playwright", "data-quality"]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.optional-dependencies]
+engines = [
+    "scrapling>=0.5.4,<0.6",
+    "playwright>=1.50",
+]
+dev = [
+    "ruff>=0.8",
+]
+
+[project.scripts]
+adaptive-ai-crawler = "adaptive_ai_crawler.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"

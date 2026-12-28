@@ -1,0 +1,1725 @@
+{
+  "title": "S12 · Playwright / StealthyFetcher 公开诊断实验",
+  "date": "2026-12-28",
+  "timebase": "UTC, session start",
+  "environment": {
+    "system": "Windows 11",
+    "python": "3.12.9",
+    "browser": "Google Chrome 159.0.8154.113",
+    "headless": true,
+    "clients": {
+      "PW": "Playwright Python 1.64.1, native Chrome channel",
+      "SF": "Scrapling 0.5.4 StealthyFetcher.fetch, Patchright 1.64.4, installed Chrome"
+    },
+    "chrome_version_observed_in_each_session": true,
+    "fresh_browser_per_run": true,
+    "personal_profile": false,
+    "custom_identity_or_proxy": false,
+    "system_network_unchanged_by_test": true,
+    "public_ip_consistency_verified": false,
+    "challenge_solver": false,
+    "per_navigation_attempts": 1,
+    "https_verification": true,
+    "additional_permissions": [],
+    "accept_downloads": false,
+    "scrapling_wheel_sha256": "ac0dff81167ad7e901ea7f46dabf47e73103ad6dbf6c6c45c067206ed76a6c1d",
+    "control": "@fingerprintjs/botd 2.0.0",
+    "control_integrity": "sha512-yhuz23NKEcBDTHmGz/ULrXlGnbHenO+xZmVwuBkuqHUkqvaZ5TAA0kAgcRy4Wyo5dIBdkIf57UXX8/c9UlMLJg==",
+    "extra_notes": "Dependency overlay was separate from the projects and the Python environment. The control npm tarball was hash-checked and read in memory. No challenge or outside service is represented by the control."
+  },
+  "sources": {
+    "db": "https://deviceandbrowserinfo.com/are_you_a_bot",
+    "form": "https://deviceandbrowserinfo.com/are_you_a_bot_interactions",
+    "bs": "https://botslave.com/bot-test",
+    "br": "https://browsa.io/detect",
+    "inc": "https://bot.incolumitas.com/",
+    "bd": "https://github.com/fingerprintjs/BotD/releases/tag/v2.0.0"
+  },
+  "phases": {
+    "primary": "4 matched pairs per public page reporting a final UI label. Compare only within site. br uses a visible assessment and has a service warning.",
+    "local_control": "4 separate matched pairs. Local-only BotD, no public test page.",
+    "interrupted_pair": "one static pair was interrupted by network change before the SF document was received, neither run is in the matched sample",
+    "qualification": "page/readout/input validation including 5 form prechecks without a valid simulated submission",
+    "audit": "two additional pairs for result consistency or subrequest status. Not in primary.",
+    "no_score": "2 pairs with placeholder after the reported last update, excluded from scored comparisons"
+  },
+  "notes": [
+    "Counts refer to browser navigations and local controls, not individual resource requests, robots lookups or dependency downloads.",
+    "Trial IDs are scoped by site and phase. Terms Bot, Detectable and No detection are diagnostic labels only. No production permission claim.",
+    "UI score is site-specific. null means no captured value. Missing JS summary is distinct from a score of zero. A repeated text node was not counted as a second vote.",
+    "Secondary errors cover script, document, XHR and fetch events observed by the reader. A subrequest failure can coexist with a visible verdict. Additional monitoring for selected pairs used only known service host classes.",
+    "No raw fingerprints, HTTP bodies, simulated login data, personal tokens, IPs, connection IDs or browser files retained in the report.",
+    "Primary results use final visible output. br first two pairs used an optional public JS completion flag and the last two used a repeated DOM read. Agreement across both methods is checked at page level.",
+    "The first static pair interrupted by a navigation failure, all qualification sessions and separate audits remain in this file. Order is chronological UTC. Count of public sessions is 53, including 32 paired main observations and 21 other observations."
+  ],
+  "counts": {
+    "db": {
+      "PW": {
+        "attempts": 7,
+        "doc200": 7,
+        "primary_n": 4,
+        "primary_labels": {
+          "Bot": 4
+        },
+        "primary_ui_score": [],
+        "other_n": 3
+      },
+      "SF": {
+        "attempts": 7,
+        "doc200": 6,
+        "primary_n": 4,
+        "primary_labels": {
+          "Human": 4
+        },
+        "primary_ui_score": [],
+        "other_n": 3
+      },
+      "all": {
+        "attempts": 14,
+        "doc200": 13,
+        "primary_n": 8,
+        "primary_labels": {
+          "Human": 4,
+          "Bot": 4
+        },
+        "primary_ui_score": [],
+        "other_n": 6
+      }
+    },
+    "form": {
+      "PW": {
+        "attempts": 7,
+        "doc200": 7,
+        "primary_n": 4,
+        "primary_labels": {
+          "Bot": 4
+        },
+        "primary_ui_score": [],
+        "other_n": 3
+      },
+      "SF": {
+        "attempts": 6,
+        "doc200": 6,
+        "primary_n": 4,
+        "primary_labels": {
+          "Bot": 4
+        },
+        "primary_ui_score": [],
+        "other_n": 2
+      },
+      "all": {
+        "attempts": 13,
+        "doc200": 13,
+        "primary_n": 8,
+        "primary_labels": {
+          "Bot": 8
+        },
+        "primary_ui_score": [],
+        "other_n": 5
+      }
+    },
+    "bs": {
+      "PW": {
+        "attempts": 6,
+        "doc200": 6,
+        "primary_n": 4,
+        "primary_labels": {
+          "Bot / Automation Detected": 4
+        },
+        "primary_ui_score": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "other_n": 2
+      },
+      "SF": {
+        "attempts": 6,
+        "doc200": 6,
+        "primary_n": 4,
+        "primary_labels": {
+          "Bot / Automation Detected": 4
+        },
+        "primary_ui_score": [
+          26,
+          26,
+          26,
+          26
+        ],
+        "other_n": 2
+      },
+      "all": {
+        "attempts": 12,
+        "doc200": 12,
+        "primary_n": 8,
+        "primary_labels": {
+          "Bot / Automation Detected": 8
+        },
+        "primary_ui_score": [
+          26,
+          0,
+          0,
+          26,
+          0,
+          26,
+          26,
+          0
+        ],
+        "other_n": 4
+      }
+    },
+    "br": {
+      "PW": {
+        "attempts": 5,
+        "doc200": 5,
+        "primary_n": 4,
+        "primary_labels": {
+          "Detectable": 4
+        },
+        "primary_ui_score": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "other_n": 1
+      },
+      "SF": {
+        "attempts": 5,
+        "doc200": 5,
+        "primary_n": 4,
+        "primary_labels": {
+          "Detectable": 4
+        },
+        "primary_ui_score": [
+          5,
+          5,
+          5,
+          5
+        ],
+        "other_n": 1
+      },
+      "all": {
+        "attempts": 10,
+        "doc200": 10,
+        "primary_n": 8,
+        "primary_labels": {
+          "Detectable": 8
+        },
+        "primary_ui_score": [
+          0,
+          5,
+          5,
+          0,
+          5,
+          0,
+          0,
+          5
+        ],
+        "other_n": 2
+      }
+    },
+    "inc": {
+      "PW": {
+        "attempts": 2,
+        "doc200": 2,
+        "primary_n": 0,
+        "primary_labels": {},
+        "primary_ui_score": [],
+        "other_n": 2
+      },
+      "SF": {
+        "attempts": 2,
+        "doc200": 2,
+        "primary_n": 0,
+        "primary_labels": {},
+        "primary_ui_score": [],
+        "other_n": 2
+      },
+      "all": {
+        "attempts": 4,
+        "doc200": 4,
+        "primary_n": 0,
+        "primary_labels": {},
+        "primary_ui_score": [],
+        "other_n": 4
+      }
+    },
+    "bd": {
+      "PW": {
+        "attempts": 4,
+        "doc200": 4,
+        "primary_n": 4,
+        "primary_labels": {
+          "Bot": 4
+        },
+        "primary_ui_score": [],
+        "other_n": 0
+      },
+      "SF": {
+        "attempts": 4,
+        "doc200": 4,
+        "primary_n": 4,
+        "primary_labels": {
+          "No detection": 4
+        },
+        "primary_ui_score": [],
+        "other_n": 0
+      },
+      "all": {
+        "attempts": 8,
+        "doc200": 8,
+        "primary_n": 8,
+        "primary_labels": {
+          "Bot": 4,
+          "No detection": 4
+        },
+        "primary_ui_score": [],
+        "other_n": 0
+      }
+    },
+    "public_total": {
+      "PW": {
+        "attempts": 27,
+        "doc200": 27,
+        "primary_n": 16,
+        "other_n": 11
+      },
+      "SF": {
+        "attempts": 26,
+        "doc200": 25,
+        "primary_n": 16,
+        "other_n": 10
+      },
+      "all": {
+        "attempts": 53,
+        "doc200": 52,
+        "primary_n": 32,
+        "other_n": 21
+      }
+    },
+    "local_total": {
+      "PW": {
+        "attempts": 4,
+        "doc200": 4,
+        "primary_n": 4,
+        "other_n": 0
+      },
+      "SF": {
+        "attempts": 4,
+        "doc200": 4,
+        "primary_n": 4,
+        "other_n": 0
+      },
+      "all": {
+        "attempts": 8,
+        "doc200": 8,
+        "primary_n": 8,
+        "other_n": 0
+      }
+    }
+  },
+  "attempts": [
+    {
+      "utc": "2026-12-28T05:03:17Z",
+      "site": "db",
+      "group": "pilot",
+      "phase": "qualification",
+      "pair": "qualification",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:03:33Z",
+      "site": "inc",
+      "group": "pilot",
+      "phase": "no_score",
+      "pair": "qualification",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": null,
+      "behavioral_score": null,
+      "placeholder": true,
+      "observed_errors": {
+        "extra_script_net::ERR_BLOCKED_BY_ORB": 1,
+        "extra_fetch_net::ERR_CONNECTION_CLOSED": 1,
+        "page_script_exception": 5,
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:04:19Z",
+      "site": "db",
+      "group": "pilot",
+      "phase": "qualification",
+      "pair": "qualification",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Human",
+      "fetch_status": 200,
+      "observed_errors": {
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:04:36Z",
+      "site": "inc",
+      "group": "pilot",
+      "phase": "no_score",
+      "pair": "qualification",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": null,
+      "fetch_status": 200,
+      "behavioral_score": null,
+      "placeholder": true,
+      "observed_errors": {
+        "extra_script_net::ERR_BLOCKED_BY_ORB": 1,
+        "extra_fetch_net::ERR_FAILED": 1,
+        "extra_fetch_net::ERR_CONNECTION_CLOSED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:05:31Z",
+      "site": "db",
+      "group": "db",
+      "phase": "interrupted_pair",
+      "pair": "D1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true,
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:05:47Z",
+      "site": "db",
+      "group": "db",
+      "phase": "interrupted_pair",
+      "pair": "D1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [],
+      "reader_entered": false,
+      "terminal_result": null,
+      "network_or_runtime_error": "ERR_NETWORK_CHANGED",
+      "observed_errors": {
+        "own_document_net::ERR_NETWORK_CHANGED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:06:15Z",
+      "site": "br",
+      "group": "brbs_q",
+      "phase": "qualification",
+      "pair": "Q1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": null,
+      "fetch_status": 200,
+      "same_page": true,
+      "ui_score": null,
+      "ui_issues": null,
+      "js_report_visible": null,
+      "js_score": null,
+      "http_errors": {
+        "extra_fetch_404": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:06:26Z",
+      "site": "db",
+      "group": "db2",
+      "phase": "primary",
+      "pair": "R1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Human",
+      "fetch_status": 200,
+      "same_page": true,
+      "observed_errors": {
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:06:43Z",
+      "site": "db",
+      "group": "db2",
+      "phase": "primary",
+      "pair": "R1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true,
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:06:45Z",
+      "site": "bs",
+      "group": "brbs_q",
+      "phase": "qualification",
+      "pair": "Q1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": null,
+      "same_page": true,
+      "ui_score": 0,
+      "checks": {
+        "passed": 25,
+        "warnings": 1,
+        "critical": 6
+      },
+      "observed_errors": {
+        "extra_script_net::ERR_CONNECTION_CLOSED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:06:59Z",
+      "site": "db",
+      "group": "db2",
+      "phase": "primary",
+      "pair": "R2",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true,
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:07:01Z",
+      "site": "bs",
+      "group": "brbs_q",
+      "phase": "qualification",
+      "pair": "Q1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": null,
+      "fetch_status": 200,
+      "same_page": true,
+      "ui_score": 26,
+      "checks": {
+        "passed": 28,
+        "warnings": 1,
+        "critical": 3
+      },
+      "observed_errors": {
+        "extra_script_net::ERR_CONNECTION_CLOSED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:07:10Z",
+      "site": "inc",
+      "group": "inc",
+      "phase": "no_score",
+      "pair": "I1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": null,
+      "fetch_status": 200,
+      "same_page": true,
+      "behavioral_score": null,
+      "placeholder": true,
+      "observed_errors": {
+        "extra_script_net::ERR_BLOCKED_BY_ORB": 1,
+        "extra_fetch_net::ERR_CONNECTION_CLOSED": 1,
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:07:15Z",
+      "site": "db",
+      "group": "db2",
+      "phase": "primary",
+      "pair": "R2",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Human",
+      "fetch_status": 200,
+      "same_page": true,
+      "observed_errors": {
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:07:33Z",
+      "site": "db",
+      "group": "db2",
+      "phase": "primary",
+      "pair": "R3",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true,
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:07:39Z",
+      "site": "inc",
+      "group": "inc",
+      "phase": "no_score",
+      "pair": "I1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": null,
+      "same_page": true,
+      "behavioral_score": null,
+      "placeholder": true,
+      "observed_errors": {
+        "extra_script_net::ERR_BLOCKED_BY_ORB": 1,
+        "extra_fetch_net::ERR_CONNECTION_CLOSED": 1,
+        "extra_fetch_net::ERR_FAILED": 1,
+        "page_script_exception": 5
+      }
+    },
+    {
+      "utc": "2026-12-28T05:07:43Z",
+      "site": "br",
+      "group": "br_q2",
+      "phase": "qualification",
+      "pair": "Q1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Detectable",
+      "same_page": true,
+      "ui_score": 0,
+      "ui_issues": 8,
+      "js_report_visible": true,
+      "js_score": null,
+      "http_errors": {
+        "extra_fetch_404": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:07:48Z",
+      "site": "db",
+      "group": "db2",
+      "phase": "primary",
+      "pair": "R3",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Human",
+      "fetch_status": 200,
+      "same_page": true,
+      "observed_errors": {
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:08:05Z",
+      "site": "db",
+      "group": "db2",
+      "phase": "primary",
+      "pair": "R4",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Human",
+      "fetch_status": 200,
+      "same_page": true,
+      "observed_errors": {
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:08:06Z",
+      "site": "bs",
+      "group": "bs",
+      "phase": "primary",
+      "pair": "S1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot / Automation Detected",
+      "fetch_status": 200,
+      "same_page": true,
+      "ui_score": 26,
+      "checks": {
+        "passed": 28,
+        "warnings": 1,
+        "critical": 3
+      },
+      "label_matches_json": true,
+      "observed_errors": {
+        "extra_script_net::ERR_CONNECTION_CLOSED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:08:22Z",
+      "site": "bs",
+      "group": "bs",
+      "phase": "primary",
+      "pair": "S1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot / Automation Detected",
+      "same_page": true,
+      "ui_score": 0,
+      "checks": {
+        "passed": 25,
+        "warnings": 1,
+        "critical": 6
+      },
+      "label_matches_json": true,
+      "observed_errors": {
+        "extra_script_net::ERR_CONNECTION_CLOSED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:08:23Z",
+      "site": "db",
+      "group": "db2",
+      "phase": "primary",
+      "pair": "R4",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true,
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:08:37Z",
+      "site": "bs",
+      "group": "bs",
+      "phase": "primary",
+      "pair": "S2",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot / Automation Detected",
+      "same_page": true,
+      "ui_score": 0,
+      "checks": {
+        "passed": 25,
+        "warnings": 1,
+        "critical": 6
+      },
+      "label_matches_json": true,
+      "observed_errors": {
+        "extra_script_net::ERR_CONNECTION_CLOSED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:08:40Z",
+      "site": "br",
+      "group": "br",
+      "phase": "primary",
+      "pair": "B1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Detectable",
+      "same_page": true,
+      "ui_score": 0,
+      "ui_issues": 8,
+      "js_report_visible": true,
+      "js_score": 0,
+      "http_errors": {
+        "extra_fetch_404": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:08:52Z",
+      "site": "form",
+      "group": "form",
+      "phase": "qualification",
+      "pair": "F1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": null,
+      "same_page": true,
+      "clicked": true,
+      "fields_valid_before_click": null,
+      "note": "Input qualification only. Did not yield a valid submission.",
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:08:52Z",
+      "site": "bs",
+      "group": "bs",
+      "phase": "primary",
+      "pair": "S2",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot / Automation Detected",
+      "fetch_status": 200,
+      "same_page": true,
+      "ui_score": 26,
+      "checks": {
+        "passed": 28,
+        "warnings": 1,
+        "critical": 3
+      },
+      "label_matches_json": true,
+      "observed_errors": {
+        "extra_script_net::ERR_CONNECTION_CLOSED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:08:57Z",
+      "site": "br",
+      "group": "br",
+      "phase": "primary",
+      "pair": "B1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Detectable",
+      "fetch_status": 200,
+      "same_page": true,
+      "ui_score": 5,
+      "ui_issues": 6,
+      "js_report_visible": false,
+      "js_score": null,
+      "http_errors": {
+        "extra_fetch_404": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:09:07Z",
+      "site": "bs",
+      "group": "bs",
+      "phase": "primary",
+      "pair": "S3",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot / Automation Detected",
+      "same_page": true,
+      "ui_score": 0,
+      "checks": {
+        "passed": 25,
+        "warnings": 1,
+        "critical": 6
+      },
+      "label_matches_json": true,
+      "observed_errors": {
+        "extra_script_net::ERR_CONNECTION_CLOSED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:09:23Z",
+      "site": "bs",
+      "group": "bs",
+      "phase": "primary",
+      "pair": "S3",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot / Automation Detected",
+      "fetch_status": 200,
+      "same_page": true,
+      "ui_score": 26,
+      "checks": {
+        "passed": 28,
+        "warnings": 1,
+        "critical": 3
+      },
+      "label_matches_json": true,
+      "observed_errors": {
+        "extra_script_net::ERR_CONNECTION_CLOSED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:09:30Z",
+      "site": "br",
+      "group": "br",
+      "phase": "primary",
+      "pair": "B2",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Detectable",
+      "fetch_status": 200,
+      "same_page": true,
+      "ui_score": 5,
+      "ui_issues": 6,
+      "js_report_visible": false,
+      "js_score": null,
+      "http_errors": {
+        "extra_fetch_404": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:09:36Z",
+      "site": "bs",
+      "group": "bs",
+      "phase": "primary",
+      "pair": "S4",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot / Automation Detected",
+      "fetch_status": 200,
+      "same_page": true,
+      "ui_score": 26,
+      "checks": {
+        "passed": 28,
+        "warnings": 1,
+        "critical": 3
+      },
+      "label_matches_json": true,
+      "observed_errors": {
+        "extra_script_net::ERR_CONNECTION_CLOSED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:09:51Z",
+      "site": "bs",
+      "group": "bs",
+      "phase": "primary",
+      "pair": "S4",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot / Automation Detected",
+      "same_page": true,
+      "ui_score": 0,
+      "checks": {
+        "passed": 25,
+        "warnings": 1,
+        "critical": 6
+      },
+      "label_matches_json": true,
+      "observed_errors": {
+        "extra_script_net::ERR_CONNECTION_CLOSED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:09:55Z",
+      "site": "form",
+      "group": "form_q2",
+      "phase": "qualification",
+      "pair": "FQ1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": null,
+      "fetch_status": 200,
+      "same_page": true,
+      "clicked": true,
+      "fields_valid_before_click": null,
+      "note": "Input qualification only. Did not yield a valid submission.",
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:10:03Z",
+      "site": "br",
+      "group": "br",
+      "phase": "primary",
+      "pair": "B2",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Detectable",
+      "same_page": true,
+      "ui_score": 0,
+      "ui_issues": 8,
+      "js_report_visible": true,
+      "js_score": 0,
+      "http_errors": {
+        "extra_fetch_404": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:10:45Z",
+      "site": "br",
+      "group": "br2",
+      "phase": "primary",
+      "pair": "U1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Detectable",
+      "fetch_status": 200,
+      "same_page": true,
+      "ui_score": 5,
+      "ui_issues": 6,
+      "js_report_visible": false,
+      "js_score": null,
+      "ui_repeat_check": "repeat read scheduled, last visible result retained",
+      "public_diagnostic_http": [
+        200,
+        404,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "failed_origin_groups": {
+        "published_lab_inspector": 1
+      },
+      "http_errors": {
+        "extra_fetch_404": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:10:48Z",
+      "site": "form",
+      "group": "form_q3",
+      "phase": "qualification",
+      "pair": "GQ1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": null,
+      "same_page": true,
+      "clicked": true,
+      "fields_valid_before_click": null,
+      "note": "Input qualification only. Did not yield a valid submission.",
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:11:05Z",
+      "site": "br",
+      "group": "br2",
+      "phase": "primary",
+      "pair": "U1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Detectable",
+      "same_page": true,
+      "ui_score": 0,
+      "ui_issues": 8,
+      "js_report_visible": true,
+      "js_score": 0,
+      "ui_repeat_check": "repeat read scheduled, last visible result retained",
+      "public_diagnostic_http": [
+        200,
+        200,
+        200,
+        404,
+        200,
+        200,
+        200
+      ],
+      "failed_origin_groups": {
+        "published_lab_inspector": 1
+      },
+      "http_errors": {
+        "extra_fetch_404": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:11:08Z",
+      "site": "bd",
+      "group": "bd",
+      "phase": "local_control",
+      "pair": "L1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true
+    },
+    {
+      "utc": "2026-12-28T05:11:13Z",
+      "site": "bd",
+      "group": "bd",
+      "phase": "local_control",
+      "pair": "L1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "No detection",
+      "fetch_status": 200,
+      "same_page": true
+    },
+    {
+      "utc": "2026-12-28T05:11:18Z",
+      "site": "bd",
+      "group": "bd",
+      "phase": "local_control",
+      "pair": "L2",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "No detection",
+      "fetch_status": 200,
+      "same_page": true
+    },
+    {
+      "utc": "2026-12-28T05:11:23Z",
+      "site": "bd",
+      "group": "bd",
+      "phase": "local_control",
+      "pair": "L2",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true
+    },
+    {
+      "utc": "2026-12-28T05:11:25Z",
+      "site": "br",
+      "group": "br2",
+      "phase": "primary",
+      "pair": "U2",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Detectable",
+      "same_page": true,
+      "ui_score": 0,
+      "ui_issues": 8,
+      "js_report_visible": true,
+      "js_score": 0,
+      "ui_repeat_check": "repeat read scheduled, last visible result retained",
+      "public_diagnostic_http": [
+        200,
+        404,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "failed_origin_groups": {
+        "published_lab_inspector": 1
+      },
+      "http_errors": {
+        "extra_fetch_404": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:11:27Z",
+      "site": "bd",
+      "group": "bd",
+      "phase": "local_control",
+      "pair": "L3",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "No detection",
+      "fetch_status": 200,
+      "same_page": true
+    },
+    {
+      "utc": "2026-12-28T05:11:32Z",
+      "site": "bd",
+      "group": "bd",
+      "phase": "local_control",
+      "pair": "L3",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true
+    },
+    {
+      "utc": "2026-12-28T05:11:36Z",
+      "site": "form",
+      "group": "form2",
+      "phase": "qualification",
+      "pair": "T1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": null,
+      "fetch_status": 200,
+      "clicked": false,
+      "fields_valid_before_click": false,
+      "note": "Input qualification only. Did not yield a valid submission.",
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:11:37Z",
+      "site": "bd",
+      "group": "bd",
+      "phase": "local_control",
+      "pair": "L4",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true
+    },
+    {
+      "utc": "2026-12-28T05:11:42Z",
+      "site": "bd",
+      "group": "bd",
+      "phase": "local_control",
+      "pair": "L4",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "No detection",
+      "fetch_status": 200,
+      "same_page": true
+    },
+    {
+      "utc": "2026-12-28T05:11:44Z",
+      "site": "br",
+      "group": "br2",
+      "phase": "primary",
+      "pair": "U2",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Detectable",
+      "fetch_status": 200,
+      "same_page": true,
+      "ui_score": 5,
+      "ui_issues": 6,
+      "js_report_visible": false,
+      "js_score": null,
+      "ui_repeat_check": "repeat read scheduled, last visible result retained",
+      "public_diagnostic_http": [
+        200,
+        200,
+        200,
+        404,
+        200,
+        200,
+        200
+      ],
+      "failed_origin_groups": {
+        "published_lab_inspector": 1
+      },
+      "http_errors": {
+        "extra_fetch_404": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:11:50Z",
+      "site": "bs",
+      "group": "bsAudit",
+      "phase": "audit",
+      "pair": "SA1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot / Automation Detected",
+      "same_page": true,
+      "ui_score": 0,
+      "checks": {
+        "passed": 25,
+        "warnings": 1,
+        "critical": 6
+      },
+      "label_matches_json": true,
+      "public_diagnostic_http": [
+        200
+      ],
+      "failed_origin_groups": {
+        "common_metrics_domain": 1
+      },
+      "observed_errors": {
+        "extra_script_net::ERR_CONNECTION_CLOSED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:12:05Z",
+      "site": "bs",
+      "group": "bsAudit",
+      "phase": "audit",
+      "pair": "SA1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot / Automation Detected",
+      "fetch_status": 200,
+      "same_page": true,
+      "ui_score": 26,
+      "checks": {
+        "passed": 28,
+        "warnings": 1,
+        "critical": 3
+      },
+      "label_matches_json": true,
+      "public_diagnostic_http": [
+        200
+      ],
+      "failed_origin_groups": {
+        "common_metrics_domain": 1
+      },
+      "observed_errors": {
+        "extra_script_net::ERR_CONNECTION_CLOSED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:12:11Z",
+      "site": "form",
+      "group": "input",
+      "phase": "qualification",
+      "pair": "V1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": null,
+      "clicked": false,
+      "fields_valid_before_click": false,
+      "note": "Input qualification only. Did not yield a valid submission.",
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:13:24Z",
+      "site": "form",
+      "group": "form3",
+      "phase": "primary",
+      "pair": "H1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true,
+      "clicked": true,
+      "fields_valid_before_click": true,
+      "public_summary_bot": true,
+      "visible_label_confirmed": true,
+      "summary_agrees": true,
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:13:45Z",
+      "site": "form",
+      "group": "form3",
+      "phase": "primary",
+      "pair": "H1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "fetch_status": 200,
+      "same_page": true,
+      "clicked": true,
+      "fields_valid_before_click": true,
+      "public_summary_bot": true,
+      "visible_label_confirmed": true,
+      "summary_agrees": true,
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:14:08Z",
+      "site": "form",
+      "group": "form3",
+      "phase": "primary",
+      "pair": "H2",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "fetch_status": 200,
+      "same_page": true,
+      "clicked": true,
+      "fields_valid_before_click": true,
+      "public_summary_bot": true,
+      "visible_label_confirmed": true,
+      "summary_agrees": true,
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:14:31Z",
+      "site": "form",
+      "group": "form3",
+      "phase": "primary",
+      "pair": "H2",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true,
+      "clicked": true,
+      "fields_valid_before_click": true,
+      "public_summary_bot": true,
+      "visible_label_confirmed": true,
+      "summary_agrees": true,
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:14:53Z",
+      "site": "form",
+      "group": "form3",
+      "phase": "primary",
+      "pair": "H3",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "fetch_status": 200,
+      "same_page": true,
+      "clicked": true,
+      "fields_valid_before_click": true,
+      "public_summary_bot": true,
+      "visible_label_confirmed": true,
+      "summary_agrees": true,
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:15:16Z",
+      "site": "form",
+      "group": "form3",
+      "phase": "primary",
+      "pair": "H3",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true,
+      "clicked": true,
+      "fields_valid_before_click": true,
+      "public_summary_bot": true,
+      "visible_label_confirmed": true,
+      "summary_agrees": true,
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:15:41Z",
+      "site": "form",
+      "group": "form3",
+      "phase": "primary",
+      "pair": "H4",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true,
+      "clicked": true,
+      "fields_valid_before_click": true,
+      "public_summary_bot": true,
+      "visible_label_confirmed": true,
+      "summary_agrees": true,
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:16:04Z",
+      "site": "form",
+      "group": "form3",
+      "phase": "primary",
+      "pair": "H4",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "fetch_status": 200,
+      "same_page": true,
+      "clicked": true,
+      "fields_valid_before_click": true,
+      "public_summary_bot": true,
+      "visible_label_confirmed": true,
+      "summary_agrees": true,
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:16:34Z",
+      "site": "db",
+      "group": "dbAudit",
+      "phase": "audit",
+      "pair": "RA1",
+      "client": "SF",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Human",
+      "fetch_status": 200,
+      "same_page": true,
+      "confirmed_twice": true,
+      "public_summary_bot": false,
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_FAILED": 1
+      }
+    },
+    {
+      "utc": "2026-12-28T05:16:51Z",
+      "site": "db",
+      "group": "dbAudit",
+      "phase": "audit",
+      "pair": "RA1",
+      "client": "PW",
+      "chrome": "159.0.8154.113",
+      "document_status": [
+        200
+      ],
+      "reader_entered": true,
+      "terminal_result": "Bot",
+      "same_page": true,
+      "confirmed_twice": true,
+      "public_summary_bot": true,
+      "failed_origin_groups": {
+        "other_host": 1
+      },
+      "observed_errors": {
+        "extra_fetch_net::ERR_BLOCKED_BY_CLIENT": 1
+      }
+    }
+  ]
+}
